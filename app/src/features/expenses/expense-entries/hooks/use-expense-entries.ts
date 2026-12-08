@@ -159,7 +159,6 @@ export function useTransactionTrend(params: TransactionTrendQueryParams) {
   return useQuery({
     queryKey: QUERY_KEYS.analytics.transactionTrend(params),
     queryFn: () => getTransactionTrend(params),
-    enabled: !!params.category_uuid,
   })
 }
 

@@ -112,6 +112,7 @@ model User {
   hidden_categories     HiddenCategory[]
   hidden_subcategories  HiddenSubcategory[]
   business_settings     BusinessSettings?
+  expense_predictions   ExpensePrediction[]
 
   // Receipts
   expense_receipts ExpenseReceipt[]
@@ -350,6 +351,7 @@ model ExpenseCategory {
   products          ExpenseProduct[]
   hidden_categories HiddenCategory[]
   business_settings BusinessSettings[]
+  predictions       ExpensePrediction[]
 
   @@index([user_uuid])
   @@map("categories")
@@ -371,6 +373,7 @@ model ExpenseSubcategory {
   products             ExpenseProduct[]
   hidden_subcategories HiddenSubcategory[]
   business_settings    BusinessSettings[]
+  predictions          ExpensePrediction[]
 
   @@index([category_uuid])
   @@map("subcategories")
@@ -1050,4 +1053,43 @@ model ChatMessage {
 
   @@index([conversation_uuid, created_at])
   @@map("chat_messages")
+}
+
+enum ExpensePredictionLevel {
+  CATEGORY
+  SUBCATEGORY
+}
+
+model ExpensePrediction {
+  id                 Int                    @id @default(autoincrement())
+  uuid               String                 @unique @default(uuid())
+  user_uuid          String
+  level              ExpensePredictionLevel
+  category_uuid      String
+  subcategory_uuid   String?
+  predicted_date     DateTime
+  window_start       DateTime
+  window_end         DateTime
+  predicted_amount   Decimal
+  amount_min         Decimal
+  amount_max         Decimal
+  confidence         Decimal
+  occurrences        Int
+  avg_interval_days  Decimal
+  last_occurrence_at DateTime
+  /// Predicted time-of-day window, in minutes after UTC midnight (end < start when it crosses midnight)
+  time_start_minute  Int?
+  time_end_minute    Int?
+  time_confidence    Decimal?
+  computed_at        DateTime               @default(now())
+
+  user        User                @relation(fields: [user_uuid], references: [uuid], onDelete: Cascade)
+  category    ExpenseCategory     @relation(fields: [category_uuid], references: [uuid], onDelete: Cascade)
+  subcategory ExpenseSubcategory? @relation(fields: [subcategory_uuid], references: [uuid], onDelete: Cascade)
+
+  @@index([user_uuid])
+  @@index([user_uuid, window_start])
+  @@index([category_uuid])
+  @@index([subcategory_uuid])
+  @@map("expense_predictions")
 }

@@ -612,13 +612,48 @@ export class ExpenseEntriesService {
         totalExpense = expenseEntries.reduce((sum, entry) => sum + Number(entry.amount), 0);
       }
 
-      return calculateMonthlyBudgetProgress({
-        totalIncome,
-        totalExpense,
-        firstIncomeDate,
-        monthStartKey,
-        monthEndKey,
+      const allEntries = await this.prisma.expenseEntry.findMany({
+        where: {
+          user_uuid,
+          ...excludeHidden,
+          type: { in: [ExpenseEntryType.INCOME, ExpenseEntryType.EXPENSE] },
+        },
+        select: { amount: true, entry_date: true, type: true },
       });
+
+      const monthTotals = new Map<string, { income: number; expense: number }>();
+      allEntries.forEach((entry) => {
+        const key = entry.entry_date.toISOString().slice(0, 7);
+        const current = monthTotals.get(key) ?? { income: 0, expense: 0 };
+        if (entry.type === ExpenseEntryType.INCOME) {
+          current.income += Number(entry.amount);
+        } else {
+          current.expense += Number(entry.amount);
+        }
+        monthTotals.set(key, current);
+      });
+
+      const trackedMonths = monthTotals.size;
+      const sums = Array.from(monthTotals.values()).reduce(
+        (acc, m) => ({ income: acc.income + m.income, expense: acc.expense + m.expense }),
+        { income: 0, expense: 0 },
+      );
+      const averageIncome = trackedMonths > 0 ? sums.income / trackedMonths : 0;
+      const averageExpense = trackedMonths > 0 ? sums.expense / trackedMonths : 0;
+
+      return {
+        ...calculateMonthlyBudgetProgress({
+          totalIncome,
+          totalExpense,
+          firstIncomeDate,
+          monthStartKey,
+          monthEndKey,
+        }),
+        trackedMonths,
+        averageIncome,
+        averageExpense,
+        averageRemaining: averageIncome - averageExpense,
+      };
     } catch (error) {
       throw new InternalServerErrorException('Failed to fetch monthly budget progress');
     }
@@ -957,9 +992,12 @@ export class ExpenseEntriesService {
       const where: any = {
         user_uuid,
         type: query.type,
-        category_uuid: query.category_uuid,
         ...excludeHidden,
       };
+
+      if (query.category_uuid) {
+        where.category_uuid = query.category_uuid;
+      }
 
       if (query.subcategory_uuid) {
         where.subcategory_uuid = query.subcategory_uuid;

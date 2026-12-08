@@ -660,6 +660,29 @@ exports.Prisma.ChatMessageScalarFieldEnum = {
   created_at: 'created_at'
 };
 
+exports.Prisma.ExpensePredictionScalarFieldEnum = {
+  id: 'id',
+  uuid: 'uuid',
+  user_uuid: 'user_uuid',
+  level: 'level',
+  category_uuid: 'category_uuid',
+  subcategory_uuid: 'subcategory_uuid',
+  predicted_date: 'predicted_date',
+  window_start: 'window_start',
+  window_end: 'window_end',
+  predicted_amount: 'predicted_amount',
+  amount_min: 'amount_min',
+  amount_max: 'amount_max',
+  confidence: 'confidence',
+  occurrences: 'occurrences',
+  avg_interval_days: 'avg_interval_days',
+  last_occurrence_at: 'last_occurrence_at',
+  time_start_minute: 'time_start_minute',
+  time_end_minute: 'time_end_minute',
+  time_confidence: 'time_confidence',
+  computed_at: 'computed_at'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -819,6 +842,11 @@ exports.ChatMessageRole = exports.$Enums.ChatMessageRole = {
   TOOL: 'TOOL'
 };
 
+exports.ExpensePredictionLevel = exports.$Enums.ExpensePredictionLevel = {
+  CATEGORY: 'CATEGORY',
+  SUBCATEGORY: 'SUBCATEGORY'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Activity: 'Activity',
@@ -859,7 +887,8 @@ exports.Prisma.ModelName = {
   QuizQuestionOption: 'QuizQuestionOption',
   QuizAttempt: 'QuizAttempt',
   QuizAttemptAnswer: 'QuizAttemptAnswer',
-  ChatMessage: 'ChatMessage'
+  ChatMessage: 'ChatMessage',
+  ExpensePrediction: 'ExpensePrediction'
 };
 
 /**

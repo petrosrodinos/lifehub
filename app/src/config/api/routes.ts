@@ -194,6 +194,10 @@ export const ApiRoutes = {
         vatLiability: "/expense-entries/analytics/vat-liability",
       },
     },
+    predictions: {
+      list: "/expense-predictions",
+      recalculate: "/expense-predictions/recalculate",
+    },
     stores: {
       list: "/expense-stores",
       create: "/expense-stores",

@@ -213,6 +213,11 @@ export type QuizAttemptAnswer = $Result.DefaultSelection<Prisma.$QuizAttemptAnsw
  * 
  */
 export type ChatMessage = $Result.DefaultSelection<Prisma.$ChatMessagePayload>
+/**
+ * Model ExpensePrediction
+ * 
+ */
+export type ExpensePrediction = $Result.DefaultSelection<Prisma.$ExpensePredictionPayload>
 
 /**
  * Enums
@@ -411,6 +416,14 @@ export const QuizAttemptStatus: {
 
 export type QuizAttemptStatus = (typeof QuizAttemptStatus)[keyof typeof QuizAttemptStatus]
 
+
+export const ExpensePredictionLevel: {
+  CATEGORY: 'CATEGORY',
+  SUBCATEGORY: 'SUBCATEGORY'
+};
+
+export type ExpensePredictionLevel = (typeof ExpensePredictionLevel)[keyof typeof ExpensePredictionLevel]
+
 }
 
 export type AuthRole = $Enums.AuthRole
@@ -492,6 +505,10 @@ export const QuizGroupStatus: typeof $Enums.QuizGroupStatus
 export type QuizAttemptStatus = $Enums.QuizAttemptStatus
 
 export const QuizAttemptStatus: typeof $Enums.QuizAttemptStatus
+
+export type ExpensePredictionLevel = $Enums.ExpensePredictionLevel
+
+export const ExpensePredictionLevel: typeof $Enums.ExpensePredictionLevel
 
 /**
  * ##  Prisma Client ʲˢ
@@ -1013,6 +1030,16 @@ export class PrismaClient<
     * ```
     */
   get chatMessage(): Prisma.ChatMessageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.expensePrediction`: Exposes CRUD operations for the **ExpensePrediction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ExpensePredictions
+    * const expensePredictions = await prisma.expensePrediction.findMany()
+    * ```
+    */
+  get expensePrediction(): Prisma.ExpensePredictionDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1486,7 +1513,8 @@ export namespace Prisma {
     QuizQuestionOption: 'QuizQuestionOption',
     QuizAttempt: 'QuizAttempt',
     QuizAttemptAnswer: 'QuizAttemptAnswer',
-    ChatMessage: 'ChatMessage'
+    ChatMessage: 'ChatMessage',
+    ExpensePrediction: 'ExpensePrediction'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1502,7 +1530,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "activity" | "scheduleSlot" | "activitySchedule" | "activityScheduleWeekday" | "activityScheduleDate" | "activityOccurrence" | "activityLog" | "expenseAccount" | "expenseCategory" | "expenseSubcategory" | "expenseEntry" | "expenseEntryPreset" | "expenseTag" | "expenseStore" | "expenseReceipt" | "expenseProduct" | "expenseReceiptItem" | "productPurchase" | "muscleGroup" | "exercise" | "workout" | "workoutEntry" | "workoutSet" | "note" | "noteTag" | "hiddenActivity" | "hiddenCategory" | "hiddenSubcategory" | "businessSettings" | "chatConversation" | "flashCardGroup" | "flashCard" | "flashCardImage" | "quizGroup" | "quizQuestion" | "quizQuestionOption" | "quizAttempt" | "quizAttemptAnswer" | "chatMessage"
+      modelProps: "user" | "activity" | "scheduleSlot" | "activitySchedule" | "activityScheduleWeekday" | "activityScheduleDate" | "activityOccurrence" | "activityLog" | "expenseAccount" | "expenseCategory" | "expenseSubcategory" | "expenseEntry" | "expenseEntryPreset" | "expenseTag" | "expenseStore" | "expenseReceipt" | "expenseProduct" | "expenseReceiptItem" | "productPurchase" | "muscleGroup" | "exercise" | "workout" | "workoutEntry" | "workoutSet" | "note" | "noteTag" | "hiddenActivity" | "hiddenCategory" | "hiddenSubcategory" | "businessSettings" | "chatConversation" | "flashCardGroup" | "flashCard" | "flashCardImage" | "quizGroup" | "quizQuestion" | "quizQuestionOption" | "quizAttempt" | "quizAttemptAnswer" | "chatMessage" | "expensePrediction"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4466,6 +4494,80 @@ export namespace Prisma {
           }
         }
       }
+      ExpensePrediction: {
+        payload: Prisma.$ExpensePredictionPayload<ExtArgs>
+        fields: Prisma.ExpensePredictionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ExpensePredictionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpensePredictionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ExpensePredictionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpensePredictionPayload>
+          }
+          findFirst: {
+            args: Prisma.ExpensePredictionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpensePredictionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ExpensePredictionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpensePredictionPayload>
+          }
+          findMany: {
+            args: Prisma.ExpensePredictionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpensePredictionPayload>[]
+          }
+          create: {
+            args: Prisma.ExpensePredictionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpensePredictionPayload>
+          }
+          createMany: {
+            args: Prisma.ExpensePredictionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ExpensePredictionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpensePredictionPayload>[]
+          }
+          delete: {
+            args: Prisma.ExpensePredictionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpensePredictionPayload>
+          }
+          update: {
+            args: Prisma.ExpensePredictionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpensePredictionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ExpensePredictionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ExpensePredictionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ExpensePredictionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpensePredictionPayload>[]
+          }
+          upsert: {
+            args: Prisma.ExpensePredictionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpensePredictionPayload>
+          }
+          aggregate: {
+            args: Prisma.ExpensePredictionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateExpensePrediction>
+          }
+          groupBy: {
+            args: Prisma.ExpensePredictionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ExpensePredictionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ExpensePredictionCountArgs<ExtArgs>
+            result: $Utils.Optional<ExpensePredictionCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4614,6 +4716,7 @@ export namespace Prisma {
     quizAttempt?: QuizAttemptOmit
     quizAttemptAnswer?: QuizAttemptAnswerOmit
     chatMessage?: ChatMessageOmit
+    expensePrediction?: ExpensePredictionOmit
   }
 
   /* Types for Logging */
@@ -4708,6 +4811,7 @@ export namespace Prisma {
     subcategories: number
     hidden_categories: number
     hidden_subcategories: number
+    expense_predictions: number
     expense_receipts: number
     expense_stores: number
     expense_products: number
@@ -4737,6 +4841,7 @@ export namespace Prisma {
     subcategories?: boolean | UserCountOutputTypeCountSubcategoriesArgs
     hidden_categories?: boolean | UserCountOutputTypeCountHidden_categoriesArgs
     hidden_subcategories?: boolean | UserCountOutputTypeCountHidden_subcategoriesArgs
+    expense_predictions?: boolean | UserCountOutputTypeCountExpense_predictionsArgs
     expense_receipts?: boolean | UserCountOutputTypeCountExpense_receiptsArgs
     expense_stores?: boolean | UserCountOutputTypeCountExpense_storesArgs
     expense_products?: boolean | UserCountOutputTypeCountExpense_productsArgs
@@ -4858,6 +4963,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountHidden_subcategoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: HiddenSubcategoryWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountExpense_predictionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExpensePredictionWhereInput
   }
 
   /**
@@ -5139,6 +5251,7 @@ export namespace Prisma {
     products: number
     hidden_categories: number
     business_settings: number
+    predictions: number
   }
 
   export type ExpenseCategoryCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5148,6 +5261,7 @@ export namespace Prisma {
     products?: boolean | ExpenseCategoryCountOutputTypeCountProductsArgs
     hidden_categories?: boolean | ExpenseCategoryCountOutputTypeCountHidden_categoriesArgs
     business_settings?: boolean | ExpenseCategoryCountOutputTypeCountBusiness_settingsArgs
+    predictions?: boolean | ExpenseCategoryCountOutputTypeCountPredictionsArgs
   }
 
   // Custom InputTypes
@@ -5203,6 +5317,13 @@ export namespace Prisma {
     where?: BusinessSettingsWhereInput
   }
 
+  /**
+   * ExpenseCategoryCountOutputType without action
+   */
+  export type ExpenseCategoryCountOutputTypeCountPredictionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExpensePredictionWhereInput
+  }
+
 
   /**
    * Count Type ExpenseSubcategoryCountOutputType
@@ -5214,6 +5335,7 @@ export namespace Prisma {
     products: number
     hidden_subcategories: number
     business_settings: number
+    predictions: number
   }
 
   export type ExpenseSubcategoryCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5222,6 +5344,7 @@ export namespace Prisma {
     products?: boolean | ExpenseSubcategoryCountOutputTypeCountProductsArgs
     hidden_subcategories?: boolean | ExpenseSubcategoryCountOutputTypeCountHidden_subcategoriesArgs
     business_settings?: boolean | ExpenseSubcategoryCountOutputTypeCountBusiness_settingsArgs
+    predictions?: boolean | ExpenseSubcategoryCountOutputTypeCountPredictionsArgs
   }
 
   // Custom InputTypes
@@ -5268,6 +5391,13 @@ export namespace Prisma {
    */
   export type ExpenseSubcategoryCountOutputTypeCountBusiness_settingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: BusinessSettingsWhereInput
+  }
+
+  /**
+   * ExpenseSubcategoryCountOutputType without action
+   */
+  export type ExpenseSubcategoryCountOutputTypeCountPredictionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExpensePredictionWhereInput
   }
 
 
@@ -6125,6 +6255,7 @@ export namespace Prisma {
     hidden_categories?: boolean | User$hidden_categoriesArgs<ExtArgs>
     hidden_subcategories?: boolean | User$hidden_subcategoriesArgs<ExtArgs>
     business_settings?: boolean | User$business_settingsArgs<ExtArgs>
+    expense_predictions?: boolean | User$expense_predictionsArgs<ExtArgs>
     expense_receipts?: boolean | User$expense_receiptsArgs<ExtArgs>
     expense_stores?: boolean | User$expense_storesArgs<ExtArgs>
     expense_products?: boolean | User$expense_productsArgs<ExtArgs>
@@ -6202,6 +6333,7 @@ export namespace Prisma {
     hidden_categories?: boolean | User$hidden_categoriesArgs<ExtArgs>
     hidden_subcategories?: boolean | User$hidden_subcategoriesArgs<ExtArgs>
     business_settings?: boolean | User$business_settingsArgs<ExtArgs>
+    expense_predictions?: boolean | User$expense_predictionsArgs<ExtArgs>
     expense_receipts?: boolean | User$expense_receiptsArgs<ExtArgs>
     expense_stores?: boolean | User$expense_storesArgs<ExtArgs>
     expense_products?: boolean | User$expense_productsArgs<ExtArgs>
@@ -6237,6 +6369,7 @@ export namespace Prisma {
       hidden_categories: Prisma.$HiddenCategoryPayload<ExtArgs>[]
       hidden_subcategories: Prisma.$HiddenSubcategoryPayload<ExtArgs>[]
       business_settings: Prisma.$BusinessSettingsPayload<ExtArgs> | null
+      expense_predictions: Prisma.$ExpensePredictionPayload<ExtArgs>[]
       expense_receipts: Prisma.$ExpenseReceiptPayload<ExtArgs>[]
       expense_stores: Prisma.$ExpenseStorePayload<ExtArgs>[]
       expense_products: Prisma.$ExpenseProductPayload<ExtArgs>[]
@@ -6672,6 +6805,7 @@ export namespace Prisma {
     hidden_categories<T extends User$hidden_categoriesArgs<ExtArgs> = {}>(args?: Subset<T, User$hidden_categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HiddenCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     hidden_subcategories<T extends User$hidden_subcategoriesArgs<ExtArgs> = {}>(args?: Subset<T, User$hidden_subcategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HiddenSubcategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     business_settings<T extends User$business_settingsArgs<ExtArgs> = {}>(args?: Subset<T, User$business_settingsArgs<ExtArgs>>): Prisma__BusinessSettingsClient<$Result.GetResult<Prisma.$BusinessSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    expense_predictions<T extends User$expense_predictionsArgs<ExtArgs> = {}>(args?: Subset<T, User$expense_predictionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpensePredictionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     expense_receipts<T extends User$expense_receiptsArgs<ExtArgs> = {}>(args?: Subset<T, User$expense_receiptsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpenseReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     expense_stores<T extends User$expense_storesArgs<ExtArgs> = {}>(args?: Subset<T, User$expense_storesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpenseStorePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     expense_products<T extends User$expense_productsArgs<ExtArgs> = {}>(args?: Subset<T, User$expense_productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpenseProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7470,6 +7604,30 @@ export namespace Prisma {
      */
     include?: BusinessSettingsInclude<ExtArgs> | null
     where?: BusinessSettingsWhereInput
+  }
+
+  /**
+   * User.expense_predictions
+   */
+  export type User$expense_predictionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionInclude<ExtArgs> | null
+    where?: ExpensePredictionWhereInput
+    orderBy?: ExpensePredictionOrderByWithRelationInput | ExpensePredictionOrderByWithRelationInput[]
+    cursor?: ExpensePredictionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ExpensePredictionScalarFieldEnum | ExpensePredictionScalarFieldEnum[]
   }
 
   /**
@@ -17794,6 +17952,7 @@ export namespace Prisma {
     products?: boolean | ExpenseCategory$productsArgs<ExtArgs>
     hidden_categories?: boolean | ExpenseCategory$hidden_categoriesArgs<ExtArgs>
     business_settings?: boolean | ExpenseCategory$business_settingsArgs<ExtArgs>
+    predictions?: boolean | ExpenseCategory$predictionsArgs<ExtArgs>
     _count?: boolean | ExpenseCategoryCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["expenseCategory"]>
 
@@ -17841,6 +18000,7 @@ export namespace Prisma {
     products?: boolean | ExpenseCategory$productsArgs<ExtArgs>
     hidden_categories?: boolean | ExpenseCategory$hidden_categoriesArgs<ExtArgs>
     business_settings?: boolean | ExpenseCategory$business_settingsArgs<ExtArgs>
+    predictions?: boolean | ExpenseCategory$predictionsArgs<ExtArgs>
     _count?: boolean | ExpenseCategoryCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ExpenseCategoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -17860,6 +18020,7 @@ export namespace Prisma {
       products: Prisma.$ExpenseProductPayload<ExtArgs>[]
       hidden_categories: Prisma.$HiddenCategoryPayload<ExtArgs>[]
       business_settings: Prisma.$BusinessSettingsPayload<ExtArgs>[]
+      predictions: Prisma.$ExpensePredictionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -18271,6 +18432,7 @@ export namespace Prisma {
     products<T extends ExpenseCategory$productsArgs<ExtArgs> = {}>(args?: Subset<T, ExpenseCategory$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpenseProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     hidden_categories<T extends ExpenseCategory$hidden_categoriesArgs<ExtArgs> = {}>(args?: Subset<T, ExpenseCategory$hidden_categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HiddenCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     business_settings<T extends ExpenseCategory$business_settingsArgs<ExtArgs> = {}>(args?: Subset<T, ExpenseCategory$business_settingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessSettingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    predictions<T extends ExpenseCategory$predictionsArgs<ExtArgs> = {}>(args?: Subset<T, ExpenseCategory$predictionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpensePredictionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18872,6 +19034,30 @@ export namespace Prisma {
   }
 
   /**
+   * ExpenseCategory.predictions
+   */
+  export type ExpenseCategory$predictionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionInclude<ExtArgs> | null
+    where?: ExpensePredictionWhereInput
+    orderBy?: ExpensePredictionOrderByWithRelationInput | ExpensePredictionOrderByWithRelationInput[]
+    cursor?: ExpensePredictionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ExpensePredictionScalarFieldEnum | ExpensePredictionScalarFieldEnum[]
+  }
+
+  /**
    * ExpenseCategory without action
    */
   export type ExpenseCategoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -19111,6 +19297,7 @@ export namespace Prisma {
     products?: boolean | ExpenseSubcategory$productsArgs<ExtArgs>
     hidden_subcategories?: boolean | ExpenseSubcategory$hidden_subcategoriesArgs<ExtArgs>
     business_settings?: boolean | ExpenseSubcategory$business_settingsArgs<ExtArgs>
+    predictions?: boolean | ExpenseSubcategory$predictionsArgs<ExtArgs>
     _count?: boolean | ExpenseSubcategoryCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["expenseSubcategory"]>
 
@@ -19157,6 +19344,7 @@ export namespace Prisma {
     products?: boolean | ExpenseSubcategory$productsArgs<ExtArgs>
     hidden_subcategories?: boolean | ExpenseSubcategory$hidden_subcategoriesArgs<ExtArgs>
     business_settings?: boolean | ExpenseSubcategory$business_settingsArgs<ExtArgs>
+    predictions?: boolean | ExpenseSubcategory$predictionsArgs<ExtArgs>
     _count?: boolean | ExpenseSubcategoryCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ExpenseSubcategoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -19178,6 +19366,7 @@ export namespace Prisma {
       products: Prisma.$ExpenseProductPayload<ExtArgs>[]
       hidden_subcategories: Prisma.$HiddenSubcategoryPayload<ExtArgs>[]
       business_settings: Prisma.$BusinessSettingsPayload<ExtArgs>[]
+      predictions: Prisma.$ExpensePredictionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -19588,6 +19777,7 @@ export namespace Prisma {
     products<T extends ExpenseSubcategory$productsArgs<ExtArgs> = {}>(args?: Subset<T, ExpenseSubcategory$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpenseProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     hidden_subcategories<T extends ExpenseSubcategory$hidden_subcategoriesArgs<ExtArgs> = {}>(args?: Subset<T, ExpenseSubcategory$hidden_subcategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$HiddenSubcategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     business_settings<T extends ExpenseSubcategory$business_settingsArgs<ExtArgs> = {}>(args?: Subset<T, ExpenseSubcategory$business_settingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BusinessSettingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    predictions<T extends ExpenseSubcategory$predictionsArgs<ExtArgs> = {}>(args?: Subset<T, ExpenseSubcategory$predictionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpensePredictionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -20161,6 +20351,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: BusinessSettingsScalarFieldEnum | BusinessSettingsScalarFieldEnum[]
+  }
+
+  /**
+   * ExpenseSubcategory.predictions
+   */
+  export type ExpenseSubcategory$predictionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionInclude<ExtArgs> | null
+    where?: ExpensePredictionWhereInput
+    orderBy?: ExpensePredictionOrderByWithRelationInput | ExpensePredictionOrderByWithRelationInput[]
+    cursor?: ExpensePredictionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ExpensePredictionScalarFieldEnum | ExpensePredictionScalarFieldEnum[]
   }
 
   /**
@@ -55658,6 +55872,1372 @@ export namespace Prisma {
 
 
   /**
+   * Model ExpensePrediction
+   */
+
+  export type AggregateExpensePrediction = {
+    _count: ExpensePredictionCountAggregateOutputType | null
+    _avg: ExpensePredictionAvgAggregateOutputType | null
+    _sum: ExpensePredictionSumAggregateOutputType | null
+    _min: ExpensePredictionMinAggregateOutputType | null
+    _max: ExpensePredictionMaxAggregateOutputType | null
+  }
+
+  export type ExpensePredictionAvgAggregateOutputType = {
+    id: number | null
+    predicted_amount: Decimal | null
+    amount_min: Decimal | null
+    amount_max: Decimal | null
+    confidence: Decimal | null
+    occurrences: number | null
+    avg_interval_days: Decimal | null
+    time_start_minute: number | null
+    time_end_minute: number | null
+    time_confidence: Decimal | null
+  }
+
+  export type ExpensePredictionSumAggregateOutputType = {
+    id: number | null
+    predicted_amount: Decimal | null
+    amount_min: Decimal | null
+    amount_max: Decimal | null
+    confidence: Decimal | null
+    occurrences: number | null
+    avg_interval_days: Decimal | null
+    time_start_minute: number | null
+    time_end_minute: number | null
+    time_confidence: Decimal | null
+  }
+
+  export type ExpensePredictionMinAggregateOutputType = {
+    id: number | null
+    uuid: string | null
+    user_uuid: string | null
+    level: $Enums.ExpensePredictionLevel | null
+    category_uuid: string | null
+    subcategory_uuid: string | null
+    predicted_date: Date | null
+    window_start: Date | null
+    window_end: Date | null
+    predicted_amount: Decimal | null
+    amount_min: Decimal | null
+    amount_max: Decimal | null
+    confidence: Decimal | null
+    occurrences: number | null
+    avg_interval_days: Decimal | null
+    last_occurrence_at: Date | null
+    time_start_minute: number | null
+    time_end_minute: number | null
+    time_confidence: Decimal | null
+    computed_at: Date | null
+  }
+
+  export type ExpensePredictionMaxAggregateOutputType = {
+    id: number | null
+    uuid: string | null
+    user_uuid: string | null
+    level: $Enums.ExpensePredictionLevel | null
+    category_uuid: string | null
+    subcategory_uuid: string | null
+    predicted_date: Date | null
+    window_start: Date | null
+    window_end: Date | null
+    predicted_amount: Decimal | null
+    amount_min: Decimal | null
+    amount_max: Decimal | null
+    confidence: Decimal | null
+    occurrences: number | null
+    avg_interval_days: Decimal | null
+    last_occurrence_at: Date | null
+    time_start_minute: number | null
+    time_end_minute: number | null
+    time_confidence: Decimal | null
+    computed_at: Date | null
+  }
+
+  export type ExpensePredictionCountAggregateOutputType = {
+    id: number
+    uuid: number
+    user_uuid: number
+    level: number
+    category_uuid: number
+    subcategory_uuid: number
+    predicted_date: number
+    window_start: number
+    window_end: number
+    predicted_amount: number
+    amount_min: number
+    amount_max: number
+    confidence: number
+    occurrences: number
+    avg_interval_days: number
+    last_occurrence_at: number
+    time_start_minute: number
+    time_end_minute: number
+    time_confidence: number
+    computed_at: number
+    _all: number
+  }
+
+
+  export type ExpensePredictionAvgAggregateInputType = {
+    id?: true
+    predicted_amount?: true
+    amount_min?: true
+    amount_max?: true
+    confidence?: true
+    occurrences?: true
+    avg_interval_days?: true
+    time_start_minute?: true
+    time_end_minute?: true
+    time_confidence?: true
+  }
+
+  export type ExpensePredictionSumAggregateInputType = {
+    id?: true
+    predicted_amount?: true
+    amount_min?: true
+    amount_max?: true
+    confidence?: true
+    occurrences?: true
+    avg_interval_days?: true
+    time_start_minute?: true
+    time_end_minute?: true
+    time_confidence?: true
+  }
+
+  export type ExpensePredictionMinAggregateInputType = {
+    id?: true
+    uuid?: true
+    user_uuid?: true
+    level?: true
+    category_uuid?: true
+    subcategory_uuid?: true
+    predicted_date?: true
+    window_start?: true
+    window_end?: true
+    predicted_amount?: true
+    amount_min?: true
+    amount_max?: true
+    confidence?: true
+    occurrences?: true
+    avg_interval_days?: true
+    last_occurrence_at?: true
+    time_start_minute?: true
+    time_end_minute?: true
+    time_confidence?: true
+    computed_at?: true
+  }
+
+  export type ExpensePredictionMaxAggregateInputType = {
+    id?: true
+    uuid?: true
+    user_uuid?: true
+    level?: true
+    category_uuid?: true
+    subcategory_uuid?: true
+    predicted_date?: true
+    window_start?: true
+    window_end?: true
+    predicted_amount?: true
+    amount_min?: true
+    amount_max?: true
+    confidence?: true
+    occurrences?: true
+    avg_interval_days?: true
+    last_occurrence_at?: true
+    time_start_minute?: true
+    time_end_minute?: true
+    time_confidence?: true
+    computed_at?: true
+  }
+
+  export type ExpensePredictionCountAggregateInputType = {
+    id?: true
+    uuid?: true
+    user_uuid?: true
+    level?: true
+    category_uuid?: true
+    subcategory_uuid?: true
+    predicted_date?: true
+    window_start?: true
+    window_end?: true
+    predicted_amount?: true
+    amount_min?: true
+    amount_max?: true
+    confidence?: true
+    occurrences?: true
+    avg_interval_days?: true
+    last_occurrence_at?: true
+    time_start_minute?: true
+    time_end_minute?: true
+    time_confidence?: true
+    computed_at?: true
+    _all?: true
+  }
+
+  export type ExpensePredictionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ExpensePrediction to aggregate.
+     */
+    where?: ExpensePredictionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExpensePredictions to fetch.
+     */
+    orderBy?: ExpensePredictionOrderByWithRelationInput | ExpensePredictionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ExpensePredictionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExpensePredictions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExpensePredictions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ExpensePredictions
+    **/
+    _count?: true | ExpensePredictionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ExpensePredictionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ExpensePredictionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ExpensePredictionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ExpensePredictionMaxAggregateInputType
+  }
+
+  export type GetExpensePredictionAggregateType<T extends ExpensePredictionAggregateArgs> = {
+        [P in keyof T & keyof AggregateExpensePrediction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateExpensePrediction[P]>
+      : GetScalarType<T[P], AggregateExpensePrediction[P]>
+  }
+
+
+
+
+  export type ExpensePredictionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExpensePredictionWhereInput
+    orderBy?: ExpensePredictionOrderByWithAggregationInput | ExpensePredictionOrderByWithAggregationInput[]
+    by: ExpensePredictionScalarFieldEnum[] | ExpensePredictionScalarFieldEnum
+    having?: ExpensePredictionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ExpensePredictionCountAggregateInputType | true
+    _avg?: ExpensePredictionAvgAggregateInputType
+    _sum?: ExpensePredictionSumAggregateInputType
+    _min?: ExpensePredictionMinAggregateInputType
+    _max?: ExpensePredictionMaxAggregateInputType
+  }
+
+  export type ExpensePredictionGroupByOutputType = {
+    id: number
+    uuid: string
+    user_uuid: string
+    level: $Enums.ExpensePredictionLevel
+    category_uuid: string
+    subcategory_uuid: string | null
+    predicted_date: Date
+    window_start: Date
+    window_end: Date
+    predicted_amount: Decimal
+    amount_min: Decimal
+    amount_max: Decimal
+    confidence: Decimal
+    occurrences: number
+    avg_interval_days: Decimal
+    last_occurrence_at: Date
+    time_start_minute: number | null
+    time_end_minute: number | null
+    time_confidence: Decimal | null
+    computed_at: Date
+    _count: ExpensePredictionCountAggregateOutputType | null
+    _avg: ExpensePredictionAvgAggregateOutputType | null
+    _sum: ExpensePredictionSumAggregateOutputType | null
+    _min: ExpensePredictionMinAggregateOutputType | null
+    _max: ExpensePredictionMaxAggregateOutputType | null
+  }
+
+  type GetExpensePredictionGroupByPayload<T extends ExpensePredictionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ExpensePredictionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ExpensePredictionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ExpensePredictionGroupByOutputType[P]>
+            : GetScalarType<T[P], ExpensePredictionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ExpensePredictionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    uuid?: boolean
+    user_uuid?: boolean
+    level?: boolean
+    category_uuid?: boolean
+    subcategory_uuid?: boolean
+    predicted_date?: boolean
+    window_start?: boolean
+    window_end?: boolean
+    predicted_amount?: boolean
+    amount_min?: boolean
+    amount_max?: boolean
+    confidence?: boolean
+    occurrences?: boolean
+    avg_interval_days?: boolean
+    last_occurrence_at?: boolean
+    time_start_minute?: boolean
+    time_end_minute?: boolean
+    time_confidence?: boolean
+    computed_at?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    category?: boolean | ExpenseCategoryDefaultArgs<ExtArgs>
+    subcategory?: boolean | ExpensePrediction$subcategoryArgs<ExtArgs>
+  }, ExtArgs["result"]["expensePrediction"]>
+
+  export type ExpensePredictionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    uuid?: boolean
+    user_uuid?: boolean
+    level?: boolean
+    category_uuid?: boolean
+    subcategory_uuid?: boolean
+    predicted_date?: boolean
+    window_start?: boolean
+    window_end?: boolean
+    predicted_amount?: boolean
+    amount_min?: boolean
+    amount_max?: boolean
+    confidence?: boolean
+    occurrences?: boolean
+    avg_interval_days?: boolean
+    last_occurrence_at?: boolean
+    time_start_minute?: boolean
+    time_end_minute?: boolean
+    time_confidence?: boolean
+    computed_at?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    category?: boolean | ExpenseCategoryDefaultArgs<ExtArgs>
+    subcategory?: boolean | ExpensePrediction$subcategoryArgs<ExtArgs>
+  }, ExtArgs["result"]["expensePrediction"]>
+
+  export type ExpensePredictionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    uuid?: boolean
+    user_uuid?: boolean
+    level?: boolean
+    category_uuid?: boolean
+    subcategory_uuid?: boolean
+    predicted_date?: boolean
+    window_start?: boolean
+    window_end?: boolean
+    predicted_amount?: boolean
+    amount_min?: boolean
+    amount_max?: boolean
+    confidence?: boolean
+    occurrences?: boolean
+    avg_interval_days?: boolean
+    last_occurrence_at?: boolean
+    time_start_minute?: boolean
+    time_end_minute?: boolean
+    time_confidence?: boolean
+    computed_at?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    category?: boolean | ExpenseCategoryDefaultArgs<ExtArgs>
+    subcategory?: boolean | ExpensePrediction$subcategoryArgs<ExtArgs>
+  }, ExtArgs["result"]["expensePrediction"]>
+
+  export type ExpensePredictionSelectScalar = {
+    id?: boolean
+    uuid?: boolean
+    user_uuid?: boolean
+    level?: boolean
+    category_uuid?: boolean
+    subcategory_uuid?: boolean
+    predicted_date?: boolean
+    window_start?: boolean
+    window_end?: boolean
+    predicted_amount?: boolean
+    amount_min?: boolean
+    amount_max?: boolean
+    confidence?: boolean
+    occurrences?: boolean
+    avg_interval_days?: boolean
+    last_occurrence_at?: boolean
+    time_start_minute?: boolean
+    time_end_minute?: boolean
+    time_confidence?: boolean
+    computed_at?: boolean
+  }
+
+  export type ExpensePredictionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "uuid" | "user_uuid" | "level" | "category_uuid" | "subcategory_uuid" | "predicted_date" | "window_start" | "window_end" | "predicted_amount" | "amount_min" | "amount_max" | "confidence" | "occurrences" | "avg_interval_days" | "last_occurrence_at" | "time_start_minute" | "time_end_minute" | "time_confidence" | "computed_at", ExtArgs["result"]["expensePrediction"]>
+  export type ExpensePredictionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    category?: boolean | ExpenseCategoryDefaultArgs<ExtArgs>
+    subcategory?: boolean | ExpensePrediction$subcategoryArgs<ExtArgs>
+  }
+  export type ExpensePredictionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    category?: boolean | ExpenseCategoryDefaultArgs<ExtArgs>
+    subcategory?: boolean | ExpensePrediction$subcategoryArgs<ExtArgs>
+  }
+  export type ExpensePredictionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    category?: boolean | ExpenseCategoryDefaultArgs<ExtArgs>
+    subcategory?: boolean | ExpensePrediction$subcategoryArgs<ExtArgs>
+  }
+
+  export type $ExpensePredictionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ExpensePrediction"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      category: Prisma.$ExpenseCategoryPayload<ExtArgs>
+      subcategory: Prisma.$ExpenseSubcategoryPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      uuid: string
+      user_uuid: string
+      level: $Enums.ExpensePredictionLevel
+      category_uuid: string
+      subcategory_uuid: string | null
+      predicted_date: Date
+      window_start: Date
+      window_end: Date
+      predicted_amount: Prisma.Decimal
+      amount_min: Prisma.Decimal
+      amount_max: Prisma.Decimal
+      confidence: Prisma.Decimal
+      occurrences: number
+      avg_interval_days: Prisma.Decimal
+      last_occurrence_at: Date
+      /**
+       * Predicted time-of-day window, in minutes after UTC midnight (end < start when it crosses midnight)
+       */
+      time_start_minute: number | null
+      time_end_minute: number | null
+      time_confidence: Prisma.Decimal | null
+      computed_at: Date
+    }, ExtArgs["result"]["expensePrediction"]>
+    composites: {}
+  }
+
+  type ExpensePredictionGetPayload<S extends boolean | null | undefined | ExpensePredictionDefaultArgs> = $Result.GetResult<Prisma.$ExpensePredictionPayload, S>
+
+  type ExpensePredictionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ExpensePredictionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ExpensePredictionCountAggregateInputType | true
+    }
+
+  export interface ExpensePredictionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ExpensePrediction'], meta: { name: 'ExpensePrediction' } }
+    /**
+     * Find zero or one ExpensePrediction that matches the filter.
+     * @param {ExpensePredictionFindUniqueArgs} args - Arguments to find a ExpensePrediction
+     * @example
+     * // Get one ExpensePrediction
+     * const expensePrediction = await prisma.expensePrediction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ExpensePredictionFindUniqueArgs>(args: SelectSubset<T, ExpensePredictionFindUniqueArgs<ExtArgs>>): Prisma__ExpensePredictionClient<$Result.GetResult<Prisma.$ExpensePredictionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ExpensePrediction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ExpensePredictionFindUniqueOrThrowArgs} args - Arguments to find a ExpensePrediction
+     * @example
+     * // Get one ExpensePrediction
+     * const expensePrediction = await prisma.expensePrediction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ExpensePredictionFindUniqueOrThrowArgs>(args: SelectSubset<T, ExpensePredictionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ExpensePredictionClient<$Result.GetResult<Prisma.$ExpensePredictionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ExpensePrediction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpensePredictionFindFirstArgs} args - Arguments to find a ExpensePrediction
+     * @example
+     * // Get one ExpensePrediction
+     * const expensePrediction = await prisma.expensePrediction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ExpensePredictionFindFirstArgs>(args?: SelectSubset<T, ExpensePredictionFindFirstArgs<ExtArgs>>): Prisma__ExpensePredictionClient<$Result.GetResult<Prisma.$ExpensePredictionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ExpensePrediction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpensePredictionFindFirstOrThrowArgs} args - Arguments to find a ExpensePrediction
+     * @example
+     * // Get one ExpensePrediction
+     * const expensePrediction = await prisma.expensePrediction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ExpensePredictionFindFirstOrThrowArgs>(args?: SelectSubset<T, ExpensePredictionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ExpensePredictionClient<$Result.GetResult<Prisma.$ExpensePredictionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ExpensePredictions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpensePredictionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ExpensePredictions
+     * const expensePredictions = await prisma.expensePrediction.findMany()
+     * 
+     * // Get first 10 ExpensePredictions
+     * const expensePredictions = await prisma.expensePrediction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const expensePredictionWithIdOnly = await prisma.expensePrediction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ExpensePredictionFindManyArgs>(args?: SelectSubset<T, ExpensePredictionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpensePredictionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ExpensePrediction.
+     * @param {ExpensePredictionCreateArgs} args - Arguments to create a ExpensePrediction.
+     * @example
+     * // Create one ExpensePrediction
+     * const ExpensePrediction = await prisma.expensePrediction.create({
+     *   data: {
+     *     // ... data to create a ExpensePrediction
+     *   }
+     * })
+     * 
+     */
+    create<T extends ExpensePredictionCreateArgs>(args: SelectSubset<T, ExpensePredictionCreateArgs<ExtArgs>>): Prisma__ExpensePredictionClient<$Result.GetResult<Prisma.$ExpensePredictionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ExpensePredictions.
+     * @param {ExpensePredictionCreateManyArgs} args - Arguments to create many ExpensePredictions.
+     * @example
+     * // Create many ExpensePredictions
+     * const expensePrediction = await prisma.expensePrediction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ExpensePredictionCreateManyArgs>(args?: SelectSubset<T, ExpensePredictionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ExpensePredictions and returns the data saved in the database.
+     * @param {ExpensePredictionCreateManyAndReturnArgs} args - Arguments to create many ExpensePredictions.
+     * @example
+     * // Create many ExpensePredictions
+     * const expensePrediction = await prisma.expensePrediction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ExpensePredictions and only return the `id`
+     * const expensePredictionWithIdOnly = await prisma.expensePrediction.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ExpensePredictionCreateManyAndReturnArgs>(args?: SelectSubset<T, ExpensePredictionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpensePredictionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ExpensePrediction.
+     * @param {ExpensePredictionDeleteArgs} args - Arguments to delete one ExpensePrediction.
+     * @example
+     * // Delete one ExpensePrediction
+     * const ExpensePrediction = await prisma.expensePrediction.delete({
+     *   where: {
+     *     // ... filter to delete one ExpensePrediction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ExpensePredictionDeleteArgs>(args: SelectSubset<T, ExpensePredictionDeleteArgs<ExtArgs>>): Prisma__ExpensePredictionClient<$Result.GetResult<Prisma.$ExpensePredictionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ExpensePrediction.
+     * @param {ExpensePredictionUpdateArgs} args - Arguments to update one ExpensePrediction.
+     * @example
+     * // Update one ExpensePrediction
+     * const expensePrediction = await prisma.expensePrediction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ExpensePredictionUpdateArgs>(args: SelectSubset<T, ExpensePredictionUpdateArgs<ExtArgs>>): Prisma__ExpensePredictionClient<$Result.GetResult<Prisma.$ExpensePredictionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ExpensePredictions.
+     * @param {ExpensePredictionDeleteManyArgs} args - Arguments to filter ExpensePredictions to delete.
+     * @example
+     * // Delete a few ExpensePredictions
+     * const { count } = await prisma.expensePrediction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ExpensePredictionDeleteManyArgs>(args?: SelectSubset<T, ExpensePredictionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ExpensePredictions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpensePredictionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ExpensePredictions
+     * const expensePrediction = await prisma.expensePrediction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ExpensePredictionUpdateManyArgs>(args: SelectSubset<T, ExpensePredictionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ExpensePredictions and returns the data updated in the database.
+     * @param {ExpensePredictionUpdateManyAndReturnArgs} args - Arguments to update many ExpensePredictions.
+     * @example
+     * // Update many ExpensePredictions
+     * const expensePrediction = await prisma.expensePrediction.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ExpensePredictions and only return the `id`
+     * const expensePredictionWithIdOnly = await prisma.expensePrediction.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ExpensePredictionUpdateManyAndReturnArgs>(args: SelectSubset<T, ExpensePredictionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpensePredictionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ExpensePrediction.
+     * @param {ExpensePredictionUpsertArgs} args - Arguments to update or create a ExpensePrediction.
+     * @example
+     * // Update or create a ExpensePrediction
+     * const expensePrediction = await prisma.expensePrediction.upsert({
+     *   create: {
+     *     // ... data to create a ExpensePrediction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ExpensePrediction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ExpensePredictionUpsertArgs>(args: SelectSubset<T, ExpensePredictionUpsertArgs<ExtArgs>>): Prisma__ExpensePredictionClient<$Result.GetResult<Prisma.$ExpensePredictionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ExpensePredictions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpensePredictionCountArgs} args - Arguments to filter ExpensePredictions to count.
+     * @example
+     * // Count the number of ExpensePredictions
+     * const count = await prisma.expensePrediction.count({
+     *   where: {
+     *     // ... the filter for the ExpensePredictions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ExpensePredictionCountArgs>(
+      args?: Subset<T, ExpensePredictionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ExpensePredictionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ExpensePrediction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpensePredictionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ExpensePredictionAggregateArgs>(args: Subset<T, ExpensePredictionAggregateArgs>): Prisma.PrismaPromise<GetExpensePredictionAggregateType<T>>
+
+    /**
+     * Group by ExpensePrediction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpensePredictionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ExpensePredictionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ExpensePredictionGroupByArgs['orderBy'] }
+        : { orderBy?: ExpensePredictionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ExpensePredictionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetExpensePredictionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ExpensePrediction model
+   */
+  readonly fields: ExpensePredictionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ExpensePrediction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ExpensePredictionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    category<T extends ExpenseCategoryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ExpenseCategoryDefaultArgs<ExtArgs>>): Prisma__ExpenseCategoryClient<$Result.GetResult<Prisma.$ExpenseCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    subcategory<T extends ExpensePrediction$subcategoryArgs<ExtArgs> = {}>(args?: Subset<T, ExpensePrediction$subcategoryArgs<ExtArgs>>): Prisma__ExpenseSubcategoryClient<$Result.GetResult<Prisma.$ExpenseSubcategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ExpensePrediction model
+   */
+  interface ExpensePredictionFieldRefs {
+    readonly id: FieldRef<"ExpensePrediction", 'Int'>
+    readonly uuid: FieldRef<"ExpensePrediction", 'String'>
+    readonly user_uuid: FieldRef<"ExpensePrediction", 'String'>
+    readonly level: FieldRef<"ExpensePrediction", 'ExpensePredictionLevel'>
+    readonly category_uuid: FieldRef<"ExpensePrediction", 'String'>
+    readonly subcategory_uuid: FieldRef<"ExpensePrediction", 'String'>
+    readonly predicted_date: FieldRef<"ExpensePrediction", 'DateTime'>
+    readonly window_start: FieldRef<"ExpensePrediction", 'DateTime'>
+    readonly window_end: FieldRef<"ExpensePrediction", 'DateTime'>
+    readonly predicted_amount: FieldRef<"ExpensePrediction", 'Decimal'>
+    readonly amount_min: FieldRef<"ExpensePrediction", 'Decimal'>
+    readonly amount_max: FieldRef<"ExpensePrediction", 'Decimal'>
+    readonly confidence: FieldRef<"ExpensePrediction", 'Decimal'>
+    readonly occurrences: FieldRef<"ExpensePrediction", 'Int'>
+    readonly avg_interval_days: FieldRef<"ExpensePrediction", 'Decimal'>
+    readonly last_occurrence_at: FieldRef<"ExpensePrediction", 'DateTime'>
+    readonly time_start_minute: FieldRef<"ExpensePrediction", 'Int'>
+    readonly time_end_minute: FieldRef<"ExpensePrediction", 'Int'>
+    readonly time_confidence: FieldRef<"ExpensePrediction", 'Decimal'>
+    readonly computed_at: FieldRef<"ExpensePrediction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ExpensePrediction findUnique
+   */
+  export type ExpensePredictionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpensePrediction to fetch.
+     */
+    where: ExpensePredictionWhereUniqueInput
+  }
+
+  /**
+   * ExpensePrediction findUniqueOrThrow
+   */
+  export type ExpensePredictionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpensePrediction to fetch.
+     */
+    where: ExpensePredictionWhereUniqueInput
+  }
+
+  /**
+   * ExpensePrediction findFirst
+   */
+  export type ExpensePredictionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpensePrediction to fetch.
+     */
+    where?: ExpensePredictionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExpensePredictions to fetch.
+     */
+    orderBy?: ExpensePredictionOrderByWithRelationInput | ExpensePredictionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ExpensePredictions.
+     */
+    cursor?: ExpensePredictionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExpensePredictions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExpensePredictions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExpensePredictions.
+     */
+    distinct?: ExpensePredictionScalarFieldEnum | ExpensePredictionScalarFieldEnum[]
+  }
+
+  /**
+   * ExpensePrediction findFirstOrThrow
+   */
+  export type ExpensePredictionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpensePrediction to fetch.
+     */
+    where?: ExpensePredictionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExpensePredictions to fetch.
+     */
+    orderBy?: ExpensePredictionOrderByWithRelationInput | ExpensePredictionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ExpensePredictions.
+     */
+    cursor?: ExpensePredictionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExpensePredictions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExpensePredictions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExpensePredictions.
+     */
+    distinct?: ExpensePredictionScalarFieldEnum | ExpensePredictionScalarFieldEnum[]
+  }
+
+  /**
+   * ExpensePrediction findMany
+   */
+  export type ExpensePredictionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpensePredictions to fetch.
+     */
+    where?: ExpensePredictionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExpensePredictions to fetch.
+     */
+    orderBy?: ExpensePredictionOrderByWithRelationInput | ExpensePredictionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ExpensePredictions.
+     */
+    cursor?: ExpensePredictionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExpensePredictions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExpensePredictions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExpensePredictions.
+     */
+    distinct?: ExpensePredictionScalarFieldEnum | ExpensePredictionScalarFieldEnum[]
+  }
+
+  /**
+   * ExpensePrediction create
+   */
+  export type ExpensePredictionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ExpensePrediction.
+     */
+    data: XOR<ExpensePredictionCreateInput, ExpensePredictionUncheckedCreateInput>
+  }
+
+  /**
+   * ExpensePrediction createMany
+   */
+  export type ExpensePredictionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ExpensePredictions.
+     */
+    data: ExpensePredictionCreateManyInput | ExpensePredictionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ExpensePrediction createManyAndReturn
+   */
+  export type ExpensePredictionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * The data used to create many ExpensePredictions.
+     */
+    data: ExpensePredictionCreateManyInput | ExpensePredictionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ExpensePrediction update
+   */
+  export type ExpensePredictionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ExpensePrediction.
+     */
+    data: XOR<ExpensePredictionUpdateInput, ExpensePredictionUncheckedUpdateInput>
+    /**
+     * Choose, which ExpensePrediction to update.
+     */
+    where: ExpensePredictionWhereUniqueInput
+  }
+
+  /**
+   * ExpensePrediction updateMany
+   */
+  export type ExpensePredictionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ExpensePredictions.
+     */
+    data: XOR<ExpensePredictionUpdateManyMutationInput, ExpensePredictionUncheckedUpdateManyInput>
+    /**
+     * Filter which ExpensePredictions to update
+     */
+    where?: ExpensePredictionWhereInput
+    /**
+     * Limit how many ExpensePredictions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExpensePrediction updateManyAndReturn
+   */
+  export type ExpensePredictionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * The data used to update ExpensePredictions.
+     */
+    data: XOR<ExpensePredictionUpdateManyMutationInput, ExpensePredictionUncheckedUpdateManyInput>
+    /**
+     * Filter which ExpensePredictions to update
+     */
+    where?: ExpensePredictionWhereInput
+    /**
+     * Limit how many ExpensePredictions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ExpensePrediction upsert
+   */
+  export type ExpensePredictionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ExpensePrediction to update in case it exists.
+     */
+    where: ExpensePredictionWhereUniqueInput
+    /**
+     * In case the ExpensePrediction found by the `where` argument doesn't exist, create a new ExpensePrediction with this data.
+     */
+    create: XOR<ExpensePredictionCreateInput, ExpensePredictionUncheckedCreateInput>
+    /**
+     * In case the ExpensePrediction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ExpensePredictionUpdateInput, ExpensePredictionUncheckedUpdateInput>
+  }
+
+  /**
+   * ExpensePrediction delete
+   */
+  export type ExpensePredictionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionInclude<ExtArgs> | null
+    /**
+     * Filter which ExpensePrediction to delete.
+     */
+    where: ExpensePredictionWhereUniqueInput
+  }
+
+  /**
+   * ExpensePrediction deleteMany
+   */
+  export type ExpensePredictionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ExpensePredictions to delete
+     */
+    where?: ExpensePredictionWhereInput
+    /**
+     * Limit how many ExpensePredictions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExpensePrediction.subcategory
+   */
+  export type ExpensePrediction$subcategoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseSubcategory
+     */
+    select?: ExpenseSubcategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseSubcategory
+     */
+    omit?: ExpenseSubcategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseSubcategoryInclude<ExtArgs> | null
+    where?: ExpenseSubcategoryWhereInput
+  }
+
+  /**
+   * ExpensePrediction without action
+   */
+  export type ExpensePredictionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpensePrediction
+     */
+    select?: ExpensePredictionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpensePrediction
+     */
+    omit?: ExpensePredictionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpensePredictionInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -56331,6 +57911,32 @@ export namespace Prisma {
   export type ChatMessageScalarFieldEnum = (typeof ChatMessageScalarFieldEnum)[keyof typeof ChatMessageScalarFieldEnum]
 
 
+  export const ExpensePredictionScalarFieldEnum: {
+    id: 'id',
+    uuid: 'uuid',
+    user_uuid: 'user_uuid',
+    level: 'level',
+    category_uuid: 'category_uuid',
+    subcategory_uuid: 'subcategory_uuid',
+    predicted_date: 'predicted_date',
+    window_start: 'window_start',
+    window_end: 'window_end',
+    predicted_amount: 'predicted_amount',
+    amount_min: 'amount_min',
+    amount_max: 'amount_max',
+    confidence: 'confidence',
+    occurrences: 'occurrences',
+    avg_interval_days: 'avg_interval_days',
+    last_occurrence_at: 'last_occurrence_at',
+    time_start_minute: 'time_start_minute',
+    time_end_minute: 'time_end_minute',
+    time_confidence: 'time_confidence',
+    computed_at: 'computed_at'
+  };
+
+  export type ExpensePredictionScalarFieldEnum = (typeof ExpensePredictionScalarFieldEnum)[keyof typeof ExpensePredictionScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -56746,6 +58352,20 @@ export namespace Prisma {
    */
   export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
+
+
+  /**
+   * Reference to a field of type 'ExpensePredictionLevel'
+   */
+  export type EnumExpensePredictionLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExpensePredictionLevel'>
+    
+
+
+  /**
+   * Reference to a field of type 'ExpensePredictionLevel[]'
+   */
+  export type ListEnumExpensePredictionLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExpensePredictionLevel[]'>
+    
   /**
    * Deep Input Types
    */
@@ -56782,6 +58402,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryListRelationFilter
     hidden_subcategories?: HiddenSubcategoryListRelationFilter
     business_settings?: XOR<BusinessSettingsNullableScalarRelationFilter, BusinessSettingsWhereInput> | null
+    expense_predictions?: ExpensePredictionListRelationFilter
     expense_receipts?: ExpenseReceiptListRelationFilter
     expense_stores?: ExpenseStoreListRelationFilter
     expense_products?: ExpenseProductListRelationFilter
@@ -56824,6 +58445,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryOrderByRelationAggregateInput
     hidden_subcategories?: HiddenSubcategoryOrderByRelationAggregateInput
     business_settings?: BusinessSettingsOrderByWithRelationInput
+    expense_predictions?: ExpensePredictionOrderByRelationAggregateInput
     expense_receipts?: ExpenseReceiptOrderByRelationAggregateInput
     expense_stores?: ExpenseStoreOrderByRelationAggregateInput
     expense_products?: ExpenseProductOrderByRelationAggregateInput
@@ -56869,6 +58491,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryListRelationFilter
     hidden_subcategories?: HiddenSubcategoryListRelationFilter
     business_settings?: XOR<BusinessSettingsNullableScalarRelationFilter, BusinessSettingsWhereInput> | null
+    expense_predictions?: ExpensePredictionListRelationFilter
     expense_receipts?: ExpenseReceiptListRelationFilter
     expense_stores?: ExpenseStoreListRelationFilter
     expense_products?: ExpenseProductListRelationFilter
@@ -57667,6 +59290,7 @@ export namespace Prisma {
     products?: ExpenseProductListRelationFilter
     hidden_categories?: HiddenCategoryListRelationFilter
     business_settings?: BusinessSettingsListRelationFilter
+    predictions?: ExpensePredictionListRelationFilter
   }
 
   export type ExpenseCategoryOrderByWithRelationInput = {
@@ -57685,6 +59309,7 @@ export namespace Prisma {
     products?: ExpenseProductOrderByRelationAggregateInput
     hidden_categories?: HiddenCategoryOrderByRelationAggregateInput
     business_settings?: BusinessSettingsOrderByRelationAggregateInput
+    predictions?: ExpensePredictionOrderByRelationAggregateInput
   }
 
   export type ExpenseCategoryWhereUniqueInput = Prisma.AtLeast<{
@@ -57706,6 +59331,7 @@ export namespace Prisma {
     products?: ExpenseProductListRelationFilter
     hidden_categories?: HiddenCategoryListRelationFilter
     business_settings?: BusinessSettingsListRelationFilter
+    predictions?: ExpensePredictionListRelationFilter
   }, "id" | "uuid">
 
   export type ExpenseCategoryOrderByWithAggregationInput = {
@@ -57756,6 +59382,7 @@ export namespace Prisma {
     products?: ExpenseProductListRelationFilter
     hidden_subcategories?: HiddenSubcategoryListRelationFilter
     business_settings?: BusinessSettingsListRelationFilter
+    predictions?: ExpensePredictionListRelationFilter
   }
 
   export type ExpenseSubcategoryOrderByWithRelationInput = {
@@ -57773,6 +59400,7 @@ export namespace Prisma {
     products?: ExpenseProductOrderByRelationAggregateInput
     hidden_subcategories?: HiddenSubcategoryOrderByRelationAggregateInput
     business_settings?: BusinessSettingsOrderByRelationAggregateInput
+    predictions?: ExpensePredictionOrderByRelationAggregateInput
   }
 
   export type ExpenseSubcategoryWhereUniqueInput = Prisma.AtLeast<{
@@ -57793,6 +59421,7 @@ export namespace Prisma {
     products?: ExpenseProductListRelationFilter
     hidden_subcategories?: HiddenSubcategoryListRelationFilter
     business_settings?: BusinessSettingsListRelationFilter
+    predictions?: ExpensePredictionListRelationFilter
   }, "id" | "uuid">
 
   export type ExpenseSubcategoryOrderByWithAggregationInput = {
@@ -60465,6 +62094,144 @@ export namespace Prisma {
     created_at?: DateTimeWithAggregatesFilter<"ChatMessage"> | Date | string
   }
 
+  export type ExpensePredictionWhereInput = {
+    AND?: ExpensePredictionWhereInput | ExpensePredictionWhereInput[]
+    OR?: ExpensePredictionWhereInput[]
+    NOT?: ExpensePredictionWhereInput | ExpensePredictionWhereInput[]
+    id?: IntFilter<"ExpensePrediction"> | number
+    uuid?: StringFilter<"ExpensePrediction"> | string
+    user_uuid?: StringFilter<"ExpensePrediction"> | string
+    level?: EnumExpensePredictionLevelFilter<"ExpensePrediction"> | $Enums.ExpensePredictionLevel
+    category_uuid?: StringFilter<"ExpensePrediction"> | string
+    subcategory_uuid?: StringNullableFilter<"ExpensePrediction"> | string | null
+    predicted_date?: DateTimeFilter<"ExpensePrediction"> | Date | string
+    window_start?: DateTimeFilter<"ExpensePrediction"> | Date | string
+    window_end?: DateTimeFilter<"ExpensePrediction"> | Date | string
+    predicted_amount?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFilter<"ExpensePrediction"> | number
+    avg_interval_days?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFilter<"ExpensePrediction"> | Date | string
+    time_start_minute?: IntNullableFilter<"ExpensePrediction"> | number | null
+    time_end_minute?: IntNullableFilter<"ExpensePrediction"> | number | null
+    time_confidence?: DecimalNullableFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFilter<"ExpensePrediction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    category?: XOR<ExpenseCategoryScalarRelationFilter, ExpenseCategoryWhereInput>
+    subcategory?: XOR<ExpenseSubcategoryNullableScalarRelationFilter, ExpenseSubcategoryWhereInput> | null
+  }
+
+  export type ExpensePredictionOrderByWithRelationInput = {
+    id?: SortOrder
+    uuid?: SortOrder
+    user_uuid?: SortOrder
+    level?: SortOrder
+    category_uuid?: SortOrder
+    subcategory_uuid?: SortOrderInput | SortOrder
+    predicted_date?: SortOrder
+    window_start?: SortOrder
+    window_end?: SortOrder
+    predicted_amount?: SortOrder
+    amount_min?: SortOrder
+    amount_max?: SortOrder
+    confidence?: SortOrder
+    occurrences?: SortOrder
+    avg_interval_days?: SortOrder
+    last_occurrence_at?: SortOrder
+    time_start_minute?: SortOrderInput | SortOrder
+    time_end_minute?: SortOrderInput | SortOrder
+    time_confidence?: SortOrderInput | SortOrder
+    computed_at?: SortOrder
+    user?: UserOrderByWithRelationInput
+    category?: ExpenseCategoryOrderByWithRelationInput
+    subcategory?: ExpenseSubcategoryOrderByWithRelationInput
+  }
+
+  export type ExpensePredictionWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    uuid?: string
+    AND?: ExpensePredictionWhereInput | ExpensePredictionWhereInput[]
+    OR?: ExpensePredictionWhereInput[]
+    NOT?: ExpensePredictionWhereInput | ExpensePredictionWhereInput[]
+    user_uuid?: StringFilter<"ExpensePrediction"> | string
+    level?: EnumExpensePredictionLevelFilter<"ExpensePrediction"> | $Enums.ExpensePredictionLevel
+    category_uuid?: StringFilter<"ExpensePrediction"> | string
+    subcategory_uuid?: StringNullableFilter<"ExpensePrediction"> | string | null
+    predicted_date?: DateTimeFilter<"ExpensePrediction"> | Date | string
+    window_start?: DateTimeFilter<"ExpensePrediction"> | Date | string
+    window_end?: DateTimeFilter<"ExpensePrediction"> | Date | string
+    predicted_amount?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFilter<"ExpensePrediction"> | number
+    avg_interval_days?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFilter<"ExpensePrediction"> | Date | string
+    time_start_minute?: IntNullableFilter<"ExpensePrediction"> | number | null
+    time_end_minute?: IntNullableFilter<"ExpensePrediction"> | number | null
+    time_confidence?: DecimalNullableFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFilter<"ExpensePrediction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    category?: XOR<ExpenseCategoryScalarRelationFilter, ExpenseCategoryWhereInput>
+    subcategory?: XOR<ExpenseSubcategoryNullableScalarRelationFilter, ExpenseSubcategoryWhereInput> | null
+  }, "id" | "uuid">
+
+  export type ExpensePredictionOrderByWithAggregationInput = {
+    id?: SortOrder
+    uuid?: SortOrder
+    user_uuid?: SortOrder
+    level?: SortOrder
+    category_uuid?: SortOrder
+    subcategory_uuid?: SortOrderInput | SortOrder
+    predicted_date?: SortOrder
+    window_start?: SortOrder
+    window_end?: SortOrder
+    predicted_amount?: SortOrder
+    amount_min?: SortOrder
+    amount_max?: SortOrder
+    confidence?: SortOrder
+    occurrences?: SortOrder
+    avg_interval_days?: SortOrder
+    last_occurrence_at?: SortOrder
+    time_start_minute?: SortOrderInput | SortOrder
+    time_end_minute?: SortOrderInput | SortOrder
+    time_confidence?: SortOrderInput | SortOrder
+    computed_at?: SortOrder
+    _count?: ExpensePredictionCountOrderByAggregateInput
+    _avg?: ExpensePredictionAvgOrderByAggregateInput
+    _max?: ExpensePredictionMaxOrderByAggregateInput
+    _min?: ExpensePredictionMinOrderByAggregateInput
+    _sum?: ExpensePredictionSumOrderByAggregateInput
+  }
+
+  export type ExpensePredictionScalarWhereWithAggregatesInput = {
+    AND?: ExpensePredictionScalarWhereWithAggregatesInput | ExpensePredictionScalarWhereWithAggregatesInput[]
+    OR?: ExpensePredictionScalarWhereWithAggregatesInput[]
+    NOT?: ExpensePredictionScalarWhereWithAggregatesInput | ExpensePredictionScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ExpensePrediction"> | number
+    uuid?: StringWithAggregatesFilter<"ExpensePrediction"> | string
+    user_uuid?: StringWithAggregatesFilter<"ExpensePrediction"> | string
+    level?: EnumExpensePredictionLevelWithAggregatesFilter<"ExpensePrediction"> | $Enums.ExpensePredictionLevel
+    category_uuid?: StringWithAggregatesFilter<"ExpensePrediction"> | string
+    subcategory_uuid?: StringNullableWithAggregatesFilter<"ExpensePrediction"> | string | null
+    predicted_date?: DateTimeWithAggregatesFilter<"ExpensePrediction"> | Date | string
+    window_start?: DateTimeWithAggregatesFilter<"ExpensePrediction"> | Date | string
+    window_end?: DateTimeWithAggregatesFilter<"ExpensePrediction"> | Date | string
+    predicted_amount?: DecimalWithAggregatesFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalWithAggregatesFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalWithAggregatesFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalWithAggregatesFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    occurrences?: IntWithAggregatesFilter<"ExpensePrediction"> | number
+    avg_interval_days?: DecimalWithAggregatesFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeWithAggregatesFilter<"ExpensePrediction"> | Date | string
+    time_start_minute?: IntNullableWithAggregatesFilter<"ExpensePrediction"> | number | null
+    time_end_minute?: IntNullableWithAggregatesFilter<"ExpensePrediction"> | number | null
+    time_confidence?: DecimalNullableWithAggregatesFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeWithAggregatesFilter<"ExpensePrediction"> | Date | string
+  }
+
   export type UserCreateInput = {
     uuid?: string
     email: string
@@ -60492,6 +62259,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -60534,6 +62302,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -60575,6 +62344,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -60617,6 +62387,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -61441,6 +63212,7 @@ export namespace Prisma {
     products?: ExpenseProductCreateNestedManyWithoutCategoryInput
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutCategoryInput
     business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_categoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryUncheckedCreateInput = {
@@ -61458,6 +63230,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedCreateNestedManyWithoutCategoryInput
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutCategoryInput
     business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_categoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryUpdateInput = {
@@ -61474,6 +63247,7 @@ export namespace Prisma {
     products?: ExpenseProductUpdateManyWithoutCategoryNestedInput
     hidden_categories?: HiddenCategoryUpdateManyWithoutCategoryNestedInput
     business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_categoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseCategoryUncheckedUpdateInput = {
@@ -61491,6 +63265,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedUpdateManyWithoutCategoryNestedInput
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutCategoryNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_categoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseCategoryCreateManyInput = {
@@ -61536,6 +63311,7 @@ export namespace Prisma {
     products?: ExpenseProductCreateNestedManyWithoutSubcategoryInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutSubcategoryInput
     business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_subcategoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryUncheckedCreateInput = {
@@ -61551,6 +63327,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedCreateNestedManyWithoutSubcategoryInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutSubcategoryInput
     business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_subcategoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryUpdateInput = {
@@ -61565,6 +63342,7 @@ export namespace Prisma {
     products?: ExpenseProductUpdateManyWithoutSubcategoryNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutSubcategoryNestedInput
     business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_subcategoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type ExpenseSubcategoryUncheckedUpdateInput = {
@@ -61580,6 +63358,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedUpdateManyWithoutSubcategoryNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutSubcategoryNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_subcategoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type ExpenseSubcategoryCreateManyInput = {
@@ -64365,6 +66144,161 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ExpensePredictionCreateInput = {
+    uuid?: string
+    level: $Enums.ExpensePredictionLevel
+    predicted_date: Date | string
+    window_start: Date | string
+    window_end: Date | string
+    predicted_amount: Decimal | DecimalJsLike | number | string
+    amount_min: Decimal | DecimalJsLike | number | string
+    amount_max: Decimal | DecimalJsLike | number | string
+    confidence: Decimal | DecimalJsLike | number | string
+    occurrences: number
+    avg_interval_days: Decimal | DecimalJsLike | number | string
+    last_occurrence_at: Date | string
+    time_start_minute?: number | null
+    time_end_minute?: number | null
+    time_confidence?: Decimal | DecimalJsLike | number | string | null
+    computed_at?: Date | string
+    user: UserCreateNestedOneWithoutExpense_predictionsInput
+    category: ExpenseCategoryCreateNestedOneWithoutPredictionsInput
+    subcategory?: ExpenseSubcategoryCreateNestedOneWithoutPredictionsInput
+  }
+
+  export type ExpensePredictionUncheckedCreateInput = {
+    id?: number
+    uuid?: string
+    user_uuid: string
+    level: $Enums.ExpensePredictionLevel
+    category_uuid: string
+    subcategory_uuid?: string | null
+    predicted_date: Date | string
+    window_start: Date | string
+    window_end: Date | string
+    predicted_amount: Decimal | DecimalJsLike | number | string
+    amount_min: Decimal | DecimalJsLike | number | string
+    amount_max: Decimal | DecimalJsLike | number | string
+    confidence: Decimal | DecimalJsLike | number | string
+    occurrences: number
+    avg_interval_days: Decimal | DecimalJsLike | number | string
+    last_occurrence_at: Date | string
+    time_start_minute?: number | null
+    time_end_minute?: number | null
+    time_confidence?: Decimal | DecimalJsLike | number | string | null
+    computed_at?: Date | string
+  }
+
+  export type ExpensePredictionUpdateInput = {
+    uuid?: StringFieldUpdateOperationsInput | string
+    level?: EnumExpensePredictionLevelFieldUpdateOperationsInput | $Enums.ExpensePredictionLevel
+    predicted_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_start?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_end?: DateTimeFieldUpdateOperationsInput | Date | string
+    predicted_amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFieldUpdateOperationsInput | number
+    avg_interval_days?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    time_start_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_end_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_confidence?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutExpense_predictionsNestedInput
+    category?: ExpenseCategoryUpdateOneRequiredWithoutPredictionsNestedInput
+    subcategory?: ExpenseSubcategoryUpdateOneWithoutPredictionsNestedInput
+  }
+
+  export type ExpensePredictionUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    user_uuid?: StringFieldUpdateOperationsInput | string
+    level?: EnumExpensePredictionLevelFieldUpdateOperationsInput | $Enums.ExpensePredictionLevel
+    category_uuid?: StringFieldUpdateOperationsInput | string
+    subcategory_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    predicted_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_start?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_end?: DateTimeFieldUpdateOperationsInput | Date | string
+    predicted_amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFieldUpdateOperationsInput | number
+    avg_interval_days?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    time_start_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_end_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_confidence?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpensePredictionCreateManyInput = {
+    id?: number
+    uuid?: string
+    user_uuid: string
+    level: $Enums.ExpensePredictionLevel
+    category_uuid: string
+    subcategory_uuid?: string | null
+    predicted_date: Date | string
+    window_start: Date | string
+    window_end: Date | string
+    predicted_amount: Decimal | DecimalJsLike | number | string
+    amount_min: Decimal | DecimalJsLike | number | string
+    amount_max: Decimal | DecimalJsLike | number | string
+    confidence: Decimal | DecimalJsLike | number | string
+    occurrences: number
+    avg_interval_days: Decimal | DecimalJsLike | number | string
+    last_occurrence_at: Date | string
+    time_start_minute?: number | null
+    time_end_minute?: number | null
+    time_confidence?: Decimal | DecimalJsLike | number | string | null
+    computed_at?: Date | string
+  }
+
+  export type ExpensePredictionUpdateManyMutationInput = {
+    uuid?: StringFieldUpdateOperationsInput | string
+    level?: EnumExpensePredictionLevelFieldUpdateOperationsInput | $Enums.ExpensePredictionLevel
+    predicted_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_start?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_end?: DateTimeFieldUpdateOperationsInput | Date | string
+    predicted_amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFieldUpdateOperationsInput | number
+    avg_interval_days?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    time_start_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_end_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_confidence?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpensePredictionUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    user_uuid?: StringFieldUpdateOperationsInput | string
+    level?: EnumExpensePredictionLevelFieldUpdateOperationsInput | $Enums.ExpensePredictionLevel
+    category_uuid?: StringFieldUpdateOperationsInput | string
+    subcategory_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    predicted_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_start?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_end?: DateTimeFieldUpdateOperationsInput | Date | string
+    predicted_amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFieldUpdateOperationsInput | number
+    avg_interval_days?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    time_start_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_end_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_confidence?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -64518,6 +66452,12 @@ export namespace Prisma {
     isNot?: BusinessSettingsWhereInput | null
   }
 
+  export type ExpensePredictionListRelationFilter = {
+    every?: ExpensePredictionWhereInput
+    some?: ExpensePredictionWhereInput
+    none?: ExpensePredictionWhereInput
+  }
+
   export type ExpenseReceiptListRelationFilter = {
     every?: ExpenseReceiptWhereInput
     some?: ExpenseReceiptWhereInput
@@ -64648,6 +66588,10 @@ export namespace Prisma {
   }
 
   export type HiddenSubcategoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ExpensePredictionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -67650,6 +69594,118 @@ export namespace Prisma {
     _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
+  export type EnumExpensePredictionLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.ExpensePredictionLevel | EnumExpensePredictionLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.ExpensePredictionLevel[] | ListEnumExpensePredictionLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ExpensePredictionLevel[] | ListEnumExpensePredictionLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumExpensePredictionLevelFilter<$PrismaModel> | $Enums.ExpensePredictionLevel
+  }
+
+  export type ExpensePredictionCountOrderByAggregateInput = {
+    id?: SortOrder
+    uuid?: SortOrder
+    user_uuid?: SortOrder
+    level?: SortOrder
+    category_uuid?: SortOrder
+    subcategory_uuid?: SortOrder
+    predicted_date?: SortOrder
+    window_start?: SortOrder
+    window_end?: SortOrder
+    predicted_amount?: SortOrder
+    amount_min?: SortOrder
+    amount_max?: SortOrder
+    confidence?: SortOrder
+    occurrences?: SortOrder
+    avg_interval_days?: SortOrder
+    last_occurrence_at?: SortOrder
+    time_start_minute?: SortOrder
+    time_end_minute?: SortOrder
+    time_confidence?: SortOrder
+    computed_at?: SortOrder
+  }
+
+  export type ExpensePredictionAvgOrderByAggregateInput = {
+    id?: SortOrder
+    predicted_amount?: SortOrder
+    amount_min?: SortOrder
+    amount_max?: SortOrder
+    confidence?: SortOrder
+    occurrences?: SortOrder
+    avg_interval_days?: SortOrder
+    time_start_minute?: SortOrder
+    time_end_minute?: SortOrder
+    time_confidence?: SortOrder
+  }
+
+  export type ExpensePredictionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    uuid?: SortOrder
+    user_uuid?: SortOrder
+    level?: SortOrder
+    category_uuid?: SortOrder
+    subcategory_uuid?: SortOrder
+    predicted_date?: SortOrder
+    window_start?: SortOrder
+    window_end?: SortOrder
+    predicted_amount?: SortOrder
+    amount_min?: SortOrder
+    amount_max?: SortOrder
+    confidence?: SortOrder
+    occurrences?: SortOrder
+    avg_interval_days?: SortOrder
+    last_occurrence_at?: SortOrder
+    time_start_minute?: SortOrder
+    time_end_minute?: SortOrder
+    time_confidence?: SortOrder
+    computed_at?: SortOrder
+  }
+
+  export type ExpensePredictionMinOrderByAggregateInput = {
+    id?: SortOrder
+    uuid?: SortOrder
+    user_uuid?: SortOrder
+    level?: SortOrder
+    category_uuid?: SortOrder
+    subcategory_uuid?: SortOrder
+    predicted_date?: SortOrder
+    window_start?: SortOrder
+    window_end?: SortOrder
+    predicted_amount?: SortOrder
+    amount_min?: SortOrder
+    amount_max?: SortOrder
+    confidence?: SortOrder
+    occurrences?: SortOrder
+    avg_interval_days?: SortOrder
+    last_occurrence_at?: SortOrder
+    time_start_minute?: SortOrder
+    time_end_minute?: SortOrder
+    time_confidence?: SortOrder
+    computed_at?: SortOrder
+  }
+
+  export type ExpensePredictionSumOrderByAggregateInput = {
+    id?: SortOrder
+    predicted_amount?: SortOrder
+    amount_min?: SortOrder
+    amount_max?: SortOrder
+    confidence?: SortOrder
+    occurrences?: SortOrder
+    avg_interval_days?: SortOrder
+    time_start_minute?: SortOrder
+    time_end_minute?: SortOrder
+    time_confidence?: SortOrder
+  }
+
+  export type EnumExpensePredictionLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ExpensePredictionLevel | EnumExpensePredictionLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.ExpensePredictionLevel[] | ListEnumExpensePredictionLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ExpensePredictionLevel[] | ListEnumExpensePredictionLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumExpensePredictionLevelWithAggregatesFilter<$PrismaModel> | $Enums.ExpensePredictionLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumExpensePredictionLevelFilter<$PrismaModel>
+    _max?: NestedEnumExpensePredictionLevelFilter<$PrismaModel>
+  }
+
   export type ActivityCreateNestedManyWithoutUserInput = {
     create?: XOR<ActivityCreateWithoutUserInput, ActivityUncheckedCreateWithoutUserInput> | ActivityCreateWithoutUserInput[] | ActivityUncheckedCreateWithoutUserInput[]
     connectOrCreate?: ActivityCreateOrConnectWithoutUserInput | ActivityCreateOrConnectWithoutUserInput[]
@@ -67752,6 +69808,13 @@ export namespace Prisma {
     create?: XOR<BusinessSettingsCreateWithoutUserInput, BusinessSettingsUncheckedCreateWithoutUserInput>
     connectOrCreate?: BusinessSettingsCreateOrConnectWithoutUserInput
     connect?: BusinessSettingsWhereUniqueInput
+  }
+
+  export type ExpensePredictionCreateNestedManyWithoutUserInput = {
+    create?: XOR<ExpensePredictionCreateWithoutUserInput, ExpensePredictionUncheckedCreateWithoutUserInput> | ExpensePredictionCreateWithoutUserInput[] | ExpensePredictionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ExpensePredictionCreateOrConnectWithoutUserInput | ExpensePredictionCreateOrConnectWithoutUserInput[]
+    createMany?: ExpensePredictionCreateManyUserInputEnvelope
+    connect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
   }
 
   export type ExpenseReceiptCreateNestedManyWithoutUserInput = {
@@ -67940,6 +70003,13 @@ export namespace Prisma {
     create?: XOR<BusinessSettingsCreateWithoutUserInput, BusinessSettingsUncheckedCreateWithoutUserInput>
     connectOrCreate?: BusinessSettingsCreateOrConnectWithoutUserInput
     connect?: BusinessSettingsWhereUniqueInput
+  }
+
+  export type ExpensePredictionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ExpensePredictionCreateWithoutUserInput, ExpensePredictionUncheckedCreateWithoutUserInput> | ExpensePredictionCreateWithoutUserInput[] | ExpensePredictionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ExpensePredictionCreateOrConnectWithoutUserInput | ExpensePredictionCreateOrConnectWithoutUserInput[]
+    createMany?: ExpensePredictionCreateManyUserInputEnvelope
+    connect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
   }
 
   export type ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput = {
@@ -68250,6 +70320,20 @@ export namespace Prisma {
     delete?: BusinessSettingsWhereInput | boolean
     connect?: BusinessSettingsWhereUniqueInput
     update?: XOR<XOR<BusinessSettingsUpdateToOneWithWhereWithoutUserInput, BusinessSettingsUpdateWithoutUserInput>, BusinessSettingsUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ExpensePredictionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ExpensePredictionCreateWithoutUserInput, ExpensePredictionUncheckedCreateWithoutUserInput> | ExpensePredictionCreateWithoutUserInput[] | ExpensePredictionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ExpensePredictionCreateOrConnectWithoutUserInput | ExpensePredictionCreateOrConnectWithoutUserInput[]
+    upsert?: ExpensePredictionUpsertWithWhereUniqueWithoutUserInput | ExpensePredictionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ExpensePredictionCreateManyUserInputEnvelope
+    set?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    disconnect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    delete?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    connect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    update?: ExpensePredictionUpdateWithWhereUniqueWithoutUserInput | ExpensePredictionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ExpensePredictionUpdateManyWithWhereWithoutUserInput | ExpensePredictionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ExpensePredictionScalarWhereInput | ExpensePredictionScalarWhereInput[]
   }
 
   export type ExpenseReceiptUpdateManyWithoutUserNestedInput = {
@@ -68632,6 +70716,20 @@ export namespace Prisma {
     delete?: BusinessSettingsWhereInput | boolean
     connect?: BusinessSettingsWhereUniqueInput
     update?: XOR<XOR<BusinessSettingsUpdateToOneWithWhereWithoutUserInput, BusinessSettingsUpdateWithoutUserInput>, BusinessSettingsUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ExpensePredictionCreateWithoutUserInput, ExpensePredictionUncheckedCreateWithoutUserInput> | ExpensePredictionCreateWithoutUserInput[] | ExpensePredictionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ExpensePredictionCreateOrConnectWithoutUserInput | ExpensePredictionCreateOrConnectWithoutUserInput[]
+    upsert?: ExpensePredictionUpsertWithWhereUniqueWithoutUserInput | ExpensePredictionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ExpensePredictionCreateManyUserInputEnvelope
+    set?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    disconnect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    delete?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    connect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    update?: ExpensePredictionUpdateWithWhereUniqueWithoutUserInput | ExpensePredictionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ExpensePredictionUpdateManyWithWhereWithoutUserInput | ExpensePredictionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ExpensePredictionScalarWhereInput | ExpensePredictionScalarWhereInput[]
   }
 
   export type ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput = {
@@ -69690,6 +71788,13 @@ export namespace Prisma {
     connect?: BusinessSettingsWhereUniqueInput | BusinessSettingsWhereUniqueInput[]
   }
 
+  export type ExpensePredictionCreateNestedManyWithoutCategoryInput = {
+    create?: XOR<ExpensePredictionCreateWithoutCategoryInput, ExpensePredictionUncheckedCreateWithoutCategoryInput> | ExpensePredictionCreateWithoutCategoryInput[] | ExpensePredictionUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: ExpensePredictionCreateOrConnectWithoutCategoryInput | ExpensePredictionCreateOrConnectWithoutCategoryInput[]
+    createMany?: ExpensePredictionCreateManyCategoryInputEnvelope
+    connect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+  }
+
   export type ExpenseSubcategoryUncheckedCreateNestedManyWithoutCategoryInput = {
     create?: XOR<ExpenseSubcategoryCreateWithoutCategoryInput, ExpenseSubcategoryUncheckedCreateWithoutCategoryInput> | ExpenseSubcategoryCreateWithoutCategoryInput[] | ExpenseSubcategoryUncheckedCreateWithoutCategoryInput[]
     connectOrCreate?: ExpenseSubcategoryCreateOrConnectWithoutCategoryInput | ExpenseSubcategoryCreateOrConnectWithoutCategoryInput[]
@@ -69730,6 +71835,13 @@ export namespace Prisma {
     connectOrCreate?: BusinessSettingsCreateOrConnectWithoutVat_payment_categoryInput | BusinessSettingsCreateOrConnectWithoutVat_payment_categoryInput[]
     createMany?: BusinessSettingsCreateManyVat_payment_categoryInputEnvelope
     connect?: BusinessSettingsWhereUniqueInput | BusinessSettingsWhereUniqueInput[]
+  }
+
+  export type ExpensePredictionUncheckedCreateNestedManyWithoutCategoryInput = {
+    create?: XOR<ExpensePredictionCreateWithoutCategoryInput, ExpensePredictionUncheckedCreateWithoutCategoryInput> | ExpensePredictionCreateWithoutCategoryInput[] | ExpensePredictionUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: ExpensePredictionCreateOrConnectWithoutCategoryInput | ExpensePredictionCreateOrConnectWithoutCategoryInput[]
+    createMany?: ExpensePredictionCreateManyCategoryInputEnvelope
+    connect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
   }
 
   export type UserUpdateOneWithoutCategoriesNestedInput = {
@@ -69826,6 +71938,20 @@ export namespace Prisma {
     deleteMany?: BusinessSettingsScalarWhereInput | BusinessSettingsScalarWhereInput[]
   }
 
+  export type ExpensePredictionUpdateManyWithoutCategoryNestedInput = {
+    create?: XOR<ExpensePredictionCreateWithoutCategoryInput, ExpensePredictionUncheckedCreateWithoutCategoryInput> | ExpensePredictionCreateWithoutCategoryInput[] | ExpensePredictionUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: ExpensePredictionCreateOrConnectWithoutCategoryInput | ExpensePredictionCreateOrConnectWithoutCategoryInput[]
+    upsert?: ExpensePredictionUpsertWithWhereUniqueWithoutCategoryInput | ExpensePredictionUpsertWithWhereUniqueWithoutCategoryInput[]
+    createMany?: ExpensePredictionCreateManyCategoryInputEnvelope
+    set?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    disconnect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    delete?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    connect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    update?: ExpensePredictionUpdateWithWhereUniqueWithoutCategoryInput | ExpensePredictionUpdateWithWhereUniqueWithoutCategoryInput[]
+    updateMany?: ExpensePredictionUpdateManyWithWhereWithoutCategoryInput | ExpensePredictionUpdateManyWithWhereWithoutCategoryInput[]
+    deleteMany?: ExpensePredictionScalarWhereInput | ExpensePredictionScalarWhereInput[]
+  }
+
   export type ExpenseSubcategoryUncheckedUpdateManyWithoutCategoryNestedInput = {
     create?: XOR<ExpenseSubcategoryCreateWithoutCategoryInput, ExpenseSubcategoryUncheckedCreateWithoutCategoryInput> | ExpenseSubcategoryCreateWithoutCategoryInput[] | ExpenseSubcategoryUncheckedCreateWithoutCategoryInput[]
     connectOrCreate?: ExpenseSubcategoryCreateOrConnectWithoutCategoryInput | ExpenseSubcategoryCreateOrConnectWithoutCategoryInput[]
@@ -69910,6 +72036,20 @@ export namespace Prisma {
     deleteMany?: BusinessSettingsScalarWhereInput | BusinessSettingsScalarWhereInput[]
   }
 
+  export type ExpensePredictionUncheckedUpdateManyWithoutCategoryNestedInput = {
+    create?: XOR<ExpensePredictionCreateWithoutCategoryInput, ExpensePredictionUncheckedCreateWithoutCategoryInput> | ExpensePredictionCreateWithoutCategoryInput[] | ExpensePredictionUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: ExpensePredictionCreateOrConnectWithoutCategoryInput | ExpensePredictionCreateOrConnectWithoutCategoryInput[]
+    upsert?: ExpensePredictionUpsertWithWhereUniqueWithoutCategoryInput | ExpensePredictionUpsertWithWhereUniqueWithoutCategoryInput[]
+    createMany?: ExpensePredictionCreateManyCategoryInputEnvelope
+    set?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    disconnect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    delete?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    connect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    update?: ExpensePredictionUpdateWithWhereUniqueWithoutCategoryInput | ExpensePredictionUpdateWithWhereUniqueWithoutCategoryInput[]
+    updateMany?: ExpensePredictionUpdateManyWithWhereWithoutCategoryInput | ExpensePredictionUpdateManyWithWhereWithoutCategoryInput[]
+    deleteMany?: ExpensePredictionScalarWhereInput | ExpensePredictionScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutSubcategoriesInput = {
     create?: XOR<UserCreateWithoutSubcategoriesInput, UserUncheckedCreateWithoutSubcategoriesInput>
     connectOrCreate?: UserCreateOrConnectWithoutSubcategoriesInput
@@ -69957,6 +72097,13 @@ export namespace Prisma {
     connect?: BusinessSettingsWhereUniqueInput | BusinessSettingsWhereUniqueInput[]
   }
 
+  export type ExpensePredictionCreateNestedManyWithoutSubcategoryInput = {
+    create?: XOR<ExpensePredictionCreateWithoutSubcategoryInput, ExpensePredictionUncheckedCreateWithoutSubcategoryInput> | ExpensePredictionCreateWithoutSubcategoryInput[] | ExpensePredictionUncheckedCreateWithoutSubcategoryInput[]
+    connectOrCreate?: ExpensePredictionCreateOrConnectWithoutSubcategoryInput | ExpensePredictionCreateOrConnectWithoutSubcategoryInput[]
+    createMany?: ExpensePredictionCreateManySubcategoryInputEnvelope
+    connect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+  }
+
   export type ExpenseEntryUncheckedCreateNestedManyWithoutSubcategoryInput = {
     create?: XOR<ExpenseEntryCreateWithoutSubcategoryInput, ExpenseEntryUncheckedCreateWithoutSubcategoryInput> | ExpenseEntryCreateWithoutSubcategoryInput[] | ExpenseEntryUncheckedCreateWithoutSubcategoryInput[]
     connectOrCreate?: ExpenseEntryCreateOrConnectWithoutSubcategoryInput | ExpenseEntryCreateOrConnectWithoutSubcategoryInput[]
@@ -69990,6 +72137,13 @@ export namespace Prisma {
     connectOrCreate?: BusinessSettingsCreateOrConnectWithoutVat_payment_subcategoryInput | BusinessSettingsCreateOrConnectWithoutVat_payment_subcategoryInput[]
     createMany?: BusinessSettingsCreateManyVat_payment_subcategoryInputEnvelope
     connect?: BusinessSettingsWhereUniqueInput | BusinessSettingsWhereUniqueInput[]
+  }
+
+  export type ExpensePredictionUncheckedCreateNestedManyWithoutSubcategoryInput = {
+    create?: XOR<ExpensePredictionCreateWithoutSubcategoryInput, ExpensePredictionUncheckedCreateWithoutSubcategoryInput> | ExpensePredictionCreateWithoutSubcategoryInput[] | ExpensePredictionUncheckedCreateWithoutSubcategoryInput[]
+    connectOrCreate?: ExpensePredictionCreateOrConnectWithoutSubcategoryInput | ExpensePredictionCreateOrConnectWithoutSubcategoryInput[]
+    createMany?: ExpensePredictionCreateManySubcategoryInputEnvelope
+    connect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
   }
 
   export type UserUpdateOneWithoutSubcategoriesNestedInput = {
@@ -70080,6 +72234,20 @@ export namespace Prisma {
     deleteMany?: BusinessSettingsScalarWhereInput | BusinessSettingsScalarWhereInput[]
   }
 
+  export type ExpensePredictionUpdateManyWithoutSubcategoryNestedInput = {
+    create?: XOR<ExpensePredictionCreateWithoutSubcategoryInput, ExpensePredictionUncheckedCreateWithoutSubcategoryInput> | ExpensePredictionCreateWithoutSubcategoryInput[] | ExpensePredictionUncheckedCreateWithoutSubcategoryInput[]
+    connectOrCreate?: ExpensePredictionCreateOrConnectWithoutSubcategoryInput | ExpensePredictionCreateOrConnectWithoutSubcategoryInput[]
+    upsert?: ExpensePredictionUpsertWithWhereUniqueWithoutSubcategoryInput | ExpensePredictionUpsertWithWhereUniqueWithoutSubcategoryInput[]
+    createMany?: ExpensePredictionCreateManySubcategoryInputEnvelope
+    set?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    disconnect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    delete?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    connect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    update?: ExpensePredictionUpdateWithWhereUniqueWithoutSubcategoryInput | ExpensePredictionUpdateWithWhereUniqueWithoutSubcategoryInput[]
+    updateMany?: ExpensePredictionUpdateManyWithWhereWithoutSubcategoryInput | ExpensePredictionUpdateManyWithWhereWithoutSubcategoryInput[]
+    deleteMany?: ExpensePredictionScalarWhereInput | ExpensePredictionScalarWhereInput[]
+  }
+
   export type ExpenseEntryUncheckedUpdateManyWithoutSubcategoryNestedInput = {
     create?: XOR<ExpenseEntryCreateWithoutSubcategoryInput, ExpenseEntryUncheckedCreateWithoutSubcategoryInput> | ExpenseEntryCreateWithoutSubcategoryInput[] | ExpenseEntryUncheckedCreateWithoutSubcategoryInput[]
     connectOrCreate?: ExpenseEntryCreateOrConnectWithoutSubcategoryInput | ExpenseEntryCreateOrConnectWithoutSubcategoryInput[]
@@ -70148,6 +72316,20 @@ export namespace Prisma {
     update?: BusinessSettingsUpdateWithWhereUniqueWithoutVat_payment_subcategoryInput | BusinessSettingsUpdateWithWhereUniqueWithoutVat_payment_subcategoryInput[]
     updateMany?: BusinessSettingsUpdateManyWithWhereWithoutVat_payment_subcategoryInput | BusinessSettingsUpdateManyWithWhereWithoutVat_payment_subcategoryInput[]
     deleteMany?: BusinessSettingsScalarWhereInput | BusinessSettingsScalarWhereInput[]
+  }
+
+  export type ExpensePredictionUncheckedUpdateManyWithoutSubcategoryNestedInput = {
+    create?: XOR<ExpensePredictionCreateWithoutSubcategoryInput, ExpensePredictionUncheckedCreateWithoutSubcategoryInput> | ExpensePredictionCreateWithoutSubcategoryInput[] | ExpensePredictionUncheckedCreateWithoutSubcategoryInput[]
+    connectOrCreate?: ExpensePredictionCreateOrConnectWithoutSubcategoryInput | ExpensePredictionCreateOrConnectWithoutSubcategoryInput[]
+    upsert?: ExpensePredictionUpsertWithWhereUniqueWithoutSubcategoryInput | ExpensePredictionUpsertWithWhereUniqueWithoutSubcategoryInput[]
+    createMany?: ExpensePredictionCreateManySubcategoryInputEnvelope
+    set?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    disconnect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    delete?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    connect?: ExpensePredictionWhereUniqueInput | ExpensePredictionWhereUniqueInput[]
+    update?: ExpensePredictionUpdateWithWhereUniqueWithoutSubcategoryInput | ExpensePredictionUpdateWithWhereUniqueWithoutSubcategoryInput[]
+    updateMany?: ExpensePredictionUpdateManyWithWhereWithoutSubcategoryInput | ExpensePredictionUpdateManyWithWhereWithoutSubcategoryInput[]
+    deleteMany?: ExpensePredictionScalarWhereInput | ExpensePredictionScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutExpense_entriesInput = {
@@ -72093,6 +74275,54 @@ export namespace Prisma {
     update?: XOR<XOR<ChatConversationUpdateToOneWithWhereWithoutMessagesInput, ChatConversationUpdateWithoutMessagesInput>, ChatConversationUncheckedUpdateWithoutMessagesInput>
   }
 
+  export type UserCreateNestedOneWithoutExpense_predictionsInput = {
+    create?: XOR<UserCreateWithoutExpense_predictionsInput, UserUncheckedCreateWithoutExpense_predictionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutExpense_predictionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ExpenseCategoryCreateNestedOneWithoutPredictionsInput = {
+    create?: XOR<ExpenseCategoryCreateWithoutPredictionsInput, ExpenseCategoryUncheckedCreateWithoutPredictionsInput>
+    connectOrCreate?: ExpenseCategoryCreateOrConnectWithoutPredictionsInput
+    connect?: ExpenseCategoryWhereUniqueInput
+  }
+
+  export type ExpenseSubcategoryCreateNestedOneWithoutPredictionsInput = {
+    create?: XOR<ExpenseSubcategoryCreateWithoutPredictionsInput, ExpenseSubcategoryUncheckedCreateWithoutPredictionsInput>
+    connectOrCreate?: ExpenseSubcategoryCreateOrConnectWithoutPredictionsInput
+    connect?: ExpenseSubcategoryWhereUniqueInput
+  }
+
+  export type EnumExpensePredictionLevelFieldUpdateOperationsInput = {
+    set?: $Enums.ExpensePredictionLevel
+  }
+
+  export type UserUpdateOneRequiredWithoutExpense_predictionsNestedInput = {
+    create?: XOR<UserCreateWithoutExpense_predictionsInput, UserUncheckedCreateWithoutExpense_predictionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutExpense_predictionsInput
+    upsert?: UserUpsertWithoutExpense_predictionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutExpense_predictionsInput, UserUpdateWithoutExpense_predictionsInput>, UserUncheckedUpdateWithoutExpense_predictionsInput>
+  }
+
+  export type ExpenseCategoryUpdateOneRequiredWithoutPredictionsNestedInput = {
+    create?: XOR<ExpenseCategoryCreateWithoutPredictionsInput, ExpenseCategoryUncheckedCreateWithoutPredictionsInput>
+    connectOrCreate?: ExpenseCategoryCreateOrConnectWithoutPredictionsInput
+    upsert?: ExpenseCategoryUpsertWithoutPredictionsInput
+    connect?: ExpenseCategoryWhereUniqueInput
+    update?: XOR<XOR<ExpenseCategoryUpdateToOneWithWhereWithoutPredictionsInput, ExpenseCategoryUpdateWithoutPredictionsInput>, ExpenseCategoryUncheckedUpdateWithoutPredictionsInput>
+  }
+
+  export type ExpenseSubcategoryUpdateOneWithoutPredictionsNestedInput = {
+    create?: XOR<ExpenseSubcategoryCreateWithoutPredictionsInput, ExpenseSubcategoryUncheckedCreateWithoutPredictionsInput>
+    connectOrCreate?: ExpenseSubcategoryCreateOrConnectWithoutPredictionsInput
+    upsert?: ExpenseSubcategoryUpsertWithoutPredictionsInput
+    disconnect?: ExpenseSubcategoryWhereInput | boolean
+    delete?: ExpenseSubcategoryWhereInput | boolean
+    connect?: ExpenseSubcategoryWhereUniqueInput
+    update?: XOR<XOR<ExpenseSubcategoryUpdateToOneWithWhereWithoutPredictionsInput, ExpenseSubcategoryUpdateWithoutPredictionsInput>, ExpenseSubcategoryUncheckedUpdateWithoutPredictionsInput>
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -72740,6 +74970,23 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type NestedEnumExpensePredictionLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.ExpensePredictionLevel | EnumExpensePredictionLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.ExpensePredictionLevel[] | ListEnumExpensePredictionLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ExpensePredictionLevel[] | ListEnumExpensePredictionLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumExpensePredictionLevelFilter<$PrismaModel> | $Enums.ExpensePredictionLevel
+  }
+
+  export type NestedEnumExpensePredictionLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ExpensePredictionLevel | EnumExpensePredictionLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.ExpensePredictionLevel[] | ListEnumExpensePredictionLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ExpensePredictionLevel[] | ListEnumExpensePredictionLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumExpensePredictionLevelWithAggregatesFilter<$PrismaModel> | $Enums.ExpensePredictionLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumExpensePredictionLevelFilter<$PrismaModel>
+    _max?: NestedEnumExpensePredictionLevelFilter<$PrismaModel>
+  }
+
   export type ActivityCreateWithoutUserInput = {
     uuid?: string
     name: string
@@ -73177,6 +75424,7 @@ export namespace Prisma {
     products?: ExpenseProductCreateNestedManyWithoutCategoryInput
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutCategoryInput
     business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_categoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryUncheckedCreateWithoutUserInput = {
@@ -73193,6 +75441,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedCreateNestedManyWithoutCategoryInput
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutCategoryInput
     business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_categoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryCreateOrConnectWithoutUserInput = {
@@ -73216,6 +75465,7 @@ export namespace Prisma {
     products?: ExpenseProductCreateNestedManyWithoutSubcategoryInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutSubcategoryInput
     business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_subcategoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryUncheckedCreateWithoutUserInput = {
@@ -73230,6 +75480,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedCreateNestedManyWithoutSubcategoryInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutSubcategoryInput
     business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_subcategoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryCreateOrConnectWithoutUserInput = {
@@ -73312,6 +75563,59 @@ export namespace Prisma {
   export type BusinessSettingsCreateOrConnectWithoutUserInput = {
     where: BusinessSettingsWhereUniqueInput
     create: XOR<BusinessSettingsCreateWithoutUserInput, BusinessSettingsUncheckedCreateWithoutUserInput>
+  }
+
+  export type ExpensePredictionCreateWithoutUserInput = {
+    uuid?: string
+    level: $Enums.ExpensePredictionLevel
+    predicted_date: Date | string
+    window_start: Date | string
+    window_end: Date | string
+    predicted_amount: Decimal | DecimalJsLike | number | string
+    amount_min: Decimal | DecimalJsLike | number | string
+    amount_max: Decimal | DecimalJsLike | number | string
+    confidence: Decimal | DecimalJsLike | number | string
+    occurrences: number
+    avg_interval_days: Decimal | DecimalJsLike | number | string
+    last_occurrence_at: Date | string
+    time_start_minute?: number | null
+    time_end_minute?: number | null
+    time_confidence?: Decimal | DecimalJsLike | number | string | null
+    computed_at?: Date | string
+    category: ExpenseCategoryCreateNestedOneWithoutPredictionsInput
+    subcategory?: ExpenseSubcategoryCreateNestedOneWithoutPredictionsInput
+  }
+
+  export type ExpensePredictionUncheckedCreateWithoutUserInput = {
+    id?: number
+    uuid?: string
+    level: $Enums.ExpensePredictionLevel
+    category_uuid: string
+    subcategory_uuid?: string | null
+    predicted_date: Date | string
+    window_start: Date | string
+    window_end: Date | string
+    predicted_amount: Decimal | DecimalJsLike | number | string
+    amount_min: Decimal | DecimalJsLike | number | string
+    amount_max: Decimal | DecimalJsLike | number | string
+    confidence: Decimal | DecimalJsLike | number | string
+    occurrences: number
+    avg_interval_days: Decimal | DecimalJsLike | number | string
+    last_occurrence_at: Date | string
+    time_start_minute?: number | null
+    time_end_minute?: number | null
+    time_confidence?: Decimal | DecimalJsLike | number | string | null
+    computed_at?: Date | string
+  }
+
+  export type ExpensePredictionCreateOrConnectWithoutUserInput = {
+    where: ExpensePredictionWhereUniqueInput
+    create: XOR<ExpensePredictionCreateWithoutUserInput, ExpensePredictionUncheckedCreateWithoutUserInput>
+  }
+
+  export type ExpensePredictionCreateManyUserInputEnvelope = {
+    data: ExpensePredictionCreateManyUserInput | ExpensePredictionCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type ExpenseReceiptCreateWithoutUserInput = {
@@ -74249,6 +76553,48 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ExpensePredictionUpsertWithWhereUniqueWithoutUserInput = {
+    where: ExpensePredictionWhereUniqueInput
+    update: XOR<ExpensePredictionUpdateWithoutUserInput, ExpensePredictionUncheckedUpdateWithoutUserInput>
+    create: XOR<ExpensePredictionCreateWithoutUserInput, ExpensePredictionUncheckedCreateWithoutUserInput>
+  }
+
+  export type ExpensePredictionUpdateWithWhereUniqueWithoutUserInput = {
+    where: ExpensePredictionWhereUniqueInput
+    data: XOR<ExpensePredictionUpdateWithoutUserInput, ExpensePredictionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ExpensePredictionUpdateManyWithWhereWithoutUserInput = {
+    where: ExpensePredictionScalarWhereInput
+    data: XOR<ExpensePredictionUpdateManyMutationInput, ExpensePredictionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ExpensePredictionScalarWhereInput = {
+    AND?: ExpensePredictionScalarWhereInput | ExpensePredictionScalarWhereInput[]
+    OR?: ExpensePredictionScalarWhereInput[]
+    NOT?: ExpensePredictionScalarWhereInput | ExpensePredictionScalarWhereInput[]
+    id?: IntFilter<"ExpensePrediction"> | number
+    uuid?: StringFilter<"ExpensePrediction"> | string
+    user_uuid?: StringFilter<"ExpensePrediction"> | string
+    level?: EnumExpensePredictionLevelFilter<"ExpensePrediction"> | $Enums.ExpensePredictionLevel
+    category_uuid?: StringFilter<"ExpensePrediction"> | string
+    subcategory_uuid?: StringNullableFilter<"ExpensePrediction"> | string | null
+    predicted_date?: DateTimeFilter<"ExpensePrediction"> | Date | string
+    window_start?: DateTimeFilter<"ExpensePrediction"> | Date | string
+    window_end?: DateTimeFilter<"ExpensePrediction"> | Date | string
+    predicted_amount?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFilter<"ExpensePrediction"> | number
+    avg_interval_days?: DecimalFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFilter<"ExpensePrediction"> | Date | string
+    time_start_minute?: IntNullableFilter<"ExpensePrediction"> | number | null
+    time_end_minute?: IntNullableFilter<"ExpensePrediction"> | number | null
+    time_confidence?: DecimalNullableFilter<"ExpensePrediction"> | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFilter<"ExpensePrediction"> | Date | string
+  }
+
   export type ExpenseReceiptUpsertWithWhereUniqueWithoutUserInput = {
     where: ExpenseReceiptWhereUniqueInput
     update: XOR<ExpenseReceiptUpdateWithoutUserInput, ExpenseReceiptUncheckedUpdateWithoutUserInput>
@@ -74670,6 +77016,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -74711,6 +77058,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -74962,6 +77310,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -75003,6 +77352,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -75123,6 +77473,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -75164,6 +77515,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -75258,6 +77610,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -75299,6 +77652,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -75421,6 +77775,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -75462,6 +77817,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -75682,6 +78038,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -75723,6 +78080,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -76155,6 +78513,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -76196,6 +78555,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -76398,6 +78758,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -76439,6 +78800,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -76647,6 +79009,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -76688,6 +79051,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -76880,6 +79244,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -76921,6 +79286,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -76961,6 +79327,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -77002,6 +79369,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -77282,6 +79650,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -77323,6 +79692,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -77427,6 +79797,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -77468,6 +79839,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -77498,6 +79870,7 @@ export namespace Prisma {
     products?: ExpenseProductCreateNestedManyWithoutSubcategoryInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutSubcategoryInput
     business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_subcategoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryUncheckedCreateWithoutCategoryInput = {
@@ -77512,6 +79885,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedCreateNestedManyWithoutSubcategoryInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutSubcategoryInput
     business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_subcategoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryCreateOrConnectWithoutCategoryInput = {
@@ -77729,6 +80103,59 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ExpensePredictionCreateWithoutCategoryInput = {
+    uuid?: string
+    level: $Enums.ExpensePredictionLevel
+    predicted_date: Date | string
+    window_start: Date | string
+    window_end: Date | string
+    predicted_amount: Decimal | DecimalJsLike | number | string
+    amount_min: Decimal | DecimalJsLike | number | string
+    amount_max: Decimal | DecimalJsLike | number | string
+    confidence: Decimal | DecimalJsLike | number | string
+    occurrences: number
+    avg_interval_days: Decimal | DecimalJsLike | number | string
+    last_occurrence_at: Date | string
+    time_start_minute?: number | null
+    time_end_minute?: number | null
+    time_confidence?: Decimal | DecimalJsLike | number | string | null
+    computed_at?: Date | string
+    user: UserCreateNestedOneWithoutExpense_predictionsInput
+    subcategory?: ExpenseSubcategoryCreateNestedOneWithoutPredictionsInput
+  }
+
+  export type ExpensePredictionUncheckedCreateWithoutCategoryInput = {
+    id?: number
+    uuid?: string
+    user_uuid: string
+    level: $Enums.ExpensePredictionLevel
+    subcategory_uuid?: string | null
+    predicted_date: Date | string
+    window_start: Date | string
+    window_end: Date | string
+    predicted_amount: Decimal | DecimalJsLike | number | string
+    amount_min: Decimal | DecimalJsLike | number | string
+    amount_max: Decimal | DecimalJsLike | number | string
+    confidence: Decimal | DecimalJsLike | number | string
+    occurrences: number
+    avg_interval_days: Decimal | DecimalJsLike | number | string
+    last_occurrence_at: Date | string
+    time_start_minute?: number | null
+    time_end_minute?: number | null
+    time_confidence?: Decimal | DecimalJsLike | number | string | null
+    computed_at?: Date | string
+  }
+
+  export type ExpensePredictionCreateOrConnectWithoutCategoryInput = {
+    where: ExpensePredictionWhereUniqueInput
+    create: XOR<ExpensePredictionCreateWithoutCategoryInput, ExpensePredictionUncheckedCreateWithoutCategoryInput>
+  }
+
+  export type ExpensePredictionCreateManyCategoryInputEnvelope = {
+    data: ExpensePredictionCreateManyCategoryInput | ExpensePredictionCreateManyCategoryInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutCategoriesInput = {
     update: XOR<UserUpdateWithoutCategoriesInput, UserUncheckedUpdateWithoutCategoriesInput>
     create: XOR<UserCreateWithoutCategoriesInput, UserUncheckedCreateWithoutCategoriesInput>
@@ -77766,6 +80193,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -77807,6 +80235,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -77930,6 +80359,22 @@ export namespace Prisma {
     updated_at?: DateTimeFilter<"BusinessSettings"> | Date | string
   }
 
+  export type ExpensePredictionUpsertWithWhereUniqueWithoutCategoryInput = {
+    where: ExpensePredictionWhereUniqueInput
+    update: XOR<ExpensePredictionUpdateWithoutCategoryInput, ExpensePredictionUncheckedUpdateWithoutCategoryInput>
+    create: XOR<ExpensePredictionCreateWithoutCategoryInput, ExpensePredictionUncheckedCreateWithoutCategoryInput>
+  }
+
+  export type ExpensePredictionUpdateWithWhereUniqueWithoutCategoryInput = {
+    where: ExpensePredictionWhereUniqueInput
+    data: XOR<ExpensePredictionUpdateWithoutCategoryInput, ExpensePredictionUncheckedUpdateWithoutCategoryInput>
+  }
+
+  export type ExpensePredictionUpdateManyWithWhereWithoutCategoryInput = {
+    where: ExpensePredictionScalarWhereInput
+    data: XOR<ExpensePredictionUpdateManyMutationInput, ExpensePredictionUncheckedUpdateManyWithoutCategoryInput>
+  }
+
   export type UserCreateWithoutSubcategoriesInput = {
     uuid?: string
     email: string
@@ -77956,6 +80401,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -77997,6 +80443,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -78029,6 +80476,7 @@ export namespace Prisma {
     products?: ExpenseProductCreateNestedManyWithoutCategoryInput
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutCategoryInput
     business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_categoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryUncheckedCreateWithoutSubcategoriesInput = {
@@ -78045,6 +80493,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedCreateNestedManyWithoutCategoryInput
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutCategoryInput
     business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_categoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryCreateOrConnectWithoutSubcategoriesInput = {
@@ -78257,6 +80706,59 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ExpensePredictionCreateWithoutSubcategoryInput = {
+    uuid?: string
+    level: $Enums.ExpensePredictionLevel
+    predicted_date: Date | string
+    window_start: Date | string
+    window_end: Date | string
+    predicted_amount: Decimal | DecimalJsLike | number | string
+    amount_min: Decimal | DecimalJsLike | number | string
+    amount_max: Decimal | DecimalJsLike | number | string
+    confidence: Decimal | DecimalJsLike | number | string
+    occurrences: number
+    avg_interval_days: Decimal | DecimalJsLike | number | string
+    last_occurrence_at: Date | string
+    time_start_minute?: number | null
+    time_end_minute?: number | null
+    time_confidence?: Decimal | DecimalJsLike | number | string | null
+    computed_at?: Date | string
+    user: UserCreateNestedOneWithoutExpense_predictionsInput
+    category: ExpenseCategoryCreateNestedOneWithoutPredictionsInput
+  }
+
+  export type ExpensePredictionUncheckedCreateWithoutSubcategoryInput = {
+    id?: number
+    uuid?: string
+    user_uuid: string
+    level: $Enums.ExpensePredictionLevel
+    category_uuid: string
+    predicted_date: Date | string
+    window_start: Date | string
+    window_end: Date | string
+    predicted_amount: Decimal | DecimalJsLike | number | string
+    amount_min: Decimal | DecimalJsLike | number | string
+    amount_max: Decimal | DecimalJsLike | number | string
+    confidence: Decimal | DecimalJsLike | number | string
+    occurrences: number
+    avg_interval_days: Decimal | DecimalJsLike | number | string
+    last_occurrence_at: Date | string
+    time_start_minute?: number | null
+    time_end_minute?: number | null
+    time_confidence?: Decimal | DecimalJsLike | number | string | null
+    computed_at?: Date | string
+  }
+
+  export type ExpensePredictionCreateOrConnectWithoutSubcategoryInput = {
+    where: ExpensePredictionWhereUniqueInput
+    create: XOR<ExpensePredictionCreateWithoutSubcategoryInput, ExpensePredictionUncheckedCreateWithoutSubcategoryInput>
+  }
+
+  export type ExpensePredictionCreateManySubcategoryInputEnvelope = {
+    data: ExpensePredictionCreateManySubcategoryInput | ExpensePredictionCreateManySubcategoryInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutSubcategoriesInput = {
     update: XOR<UserUpdateWithoutSubcategoriesInput, UserUncheckedUpdateWithoutSubcategoriesInput>
     create: XOR<UserCreateWithoutSubcategoriesInput, UserUncheckedCreateWithoutSubcategoriesInput>
@@ -78294,6 +80796,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -78335,6 +80838,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -78373,6 +80877,7 @@ export namespace Prisma {
     products?: ExpenseProductUpdateManyWithoutCategoryNestedInput
     hidden_categories?: HiddenCategoryUpdateManyWithoutCategoryNestedInput
     business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_categoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseCategoryUncheckedUpdateWithoutSubcategoriesInput = {
@@ -78389,6 +80894,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedUpdateManyWithoutCategoryNestedInput
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutCategoryNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_categoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseEntryUpsertWithWhereUniqueWithoutSubcategoryInput = {
@@ -78471,6 +80977,22 @@ export namespace Prisma {
     data: XOR<BusinessSettingsUpdateManyMutationInput, BusinessSettingsUncheckedUpdateManyWithoutVat_payment_subcategoryInput>
   }
 
+  export type ExpensePredictionUpsertWithWhereUniqueWithoutSubcategoryInput = {
+    where: ExpensePredictionWhereUniqueInput
+    update: XOR<ExpensePredictionUpdateWithoutSubcategoryInput, ExpensePredictionUncheckedUpdateWithoutSubcategoryInput>
+    create: XOR<ExpensePredictionCreateWithoutSubcategoryInput, ExpensePredictionUncheckedCreateWithoutSubcategoryInput>
+  }
+
+  export type ExpensePredictionUpdateWithWhereUniqueWithoutSubcategoryInput = {
+    where: ExpensePredictionWhereUniqueInput
+    data: XOR<ExpensePredictionUpdateWithoutSubcategoryInput, ExpensePredictionUncheckedUpdateWithoutSubcategoryInput>
+  }
+
+  export type ExpensePredictionUpdateManyWithWhereWithoutSubcategoryInput = {
+    where: ExpensePredictionScalarWhereInput
+    data: XOR<ExpensePredictionUpdateManyMutationInput, ExpensePredictionUncheckedUpdateManyWithoutSubcategoryInput>
+  }
+
   export type UserCreateWithoutExpense_entriesInput = {
     uuid?: string
     email: string
@@ -78497,6 +81019,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -78538,6 +81061,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -78646,6 +81170,7 @@ export namespace Prisma {
     products?: ExpenseProductCreateNestedManyWithoutCategoryInput
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutCategoryInput
     business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_categoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryUncheckedCreateWithoutEntriesInput = {
@@ -78662,6 +81187,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedCreateNestedManyWithoutCategoryInput
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutCategoryInput
     business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_categoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryCreateOrConnectWithoutEntriesInput = {
@@ -78680,6 +81206,7 @@ export namespace Prisma {
     products?: ExpenseProductCreateNestedManyWithoutSubcategoryInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutSubcategoryInput
     business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_subcategoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryUncheckedCreateWithoutEntriesInput = {
@@ -78694,6 +81221,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedCreateNestedManyWithoutSubcategoryInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutSubcategoryInput
     business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_subcategoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryCreateOrConnectWithoutEntriesInput = {
@@ -78888,6 +81416,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -78929,6 +81458,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -79055,6 +81585,7 @@ export namespace Prisma {
     products?: ExpenseProductUpdateManyWithoutCategoryNestedInput
     hidden_categories?: HiddenCategoryUpdateManyWithoutCategoryNestedInput
     business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_categoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseCategoryUncheckedUpdateWithoutEntriesInput = {
@@ -79071,6 +81602,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedUpdateManyWithoutCategoryNestedInput
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutCategoryNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_categoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseSubcategoryUpsertWithoutEntriesInput = {
@@ -79095,6 +81627,7 @@ export namespace Prisma {
     products?: ExpenseProductUpdateManyWithoutSubcategoryNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutSubcategoryNestedInput
     business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_subcategoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type ExpenseSubcategoryUncheckedUpdateWithoutEntriesInput = {
@@ -79109,6 +81642,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedUpdateManyWithoutSubcategoryNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutSubcategoryNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_subcategoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type ExpenseEntryPresetUpsertWithoutEntriesInput = {
@@ -79295,6 +81829,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -79336,6 +81871,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -79444,6 +81980,7 @@ export namespace Prisma {
     products?: ExpenseProductCreateNestedManyWithoutCategoryInput
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutCategoryInput
     business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_categoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryUncheckedCreateWithoutEntry_presetsInput = {
@@ -79460,6 +81997,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedCreateNestedManyWithoutCategoryInput
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutCategoryInput
     business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_categoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryCreateOrConnectWithoutEntry_presetsInput = {
@@ -79478,6 +82016,7 @@ export namespace Prisma {
     products?: ExpenseProductCreateNestedManyWithoutSubcategoryInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutSubcategoryInput
     business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_subcategoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryUncheckedCreateWithoutEntry_presetsInput = {
@@ -79492,6 +82031,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedCreateNestedManyWithoutSubcategoryInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutSubcategoryInput
     business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_subcategoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryCreateOrConnectWithoutEntry_presetsInput = {
@@ -79617,6 +82157,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -79658,6 +82199,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -79784,6 +82326,7 @@ export namespace Prisma {
     products?: ExpenseProductUpdateManyWithoutCategoryNestedInput
     hidden_categories?: HiddenCategoryUpdateManyWithoutCategoryNestedInput
     business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_categoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseCategoryUncheckedUpdateWithoutEntry_presetsInput = {
@@ -79800,6 +82343,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedUpdateManyWithoutCategoryNestedInput
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutCategoryNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_categoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseSubcategoryUpsertWithoutEntry_presetsInput = {
@@ -79824,6 +82368,7 @@ export namespace Prisma {
     products?: ExpenseProductUpdateManyWithoutSubcategoryNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutSubcategoryNestedInput
     business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_subcategoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type ExpenseSubcategoryUncheckedUpdateWithoutEntry_presetsInput = {
@@ -79838,6 +82383,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedUpdateManyWithoutSubcategoryNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutSubcategoryNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_subcategoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type ExpenseTagUpsertWithWhereUniqueWithoutEntry_presetsInput = {
@@ -79898,6 +82444,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -79939,6 +82486,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -80097,6 +82645,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -80138,6 +82687,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -80211,6 +82761,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
     product_purchases?: ProductPurchaseCreateNestedManyWithoutUserInput
@@ -80252,6 +82803,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
     product_purchases?: ProductPurchaseUncheckedCreateNestedManyWithoutUserInput
@@ -80341,6 +82893,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
     product_purchases?: ProductPurchaseUpdateManyWithoutUserNestedInput
@@ -80382,6 +82935,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
     product_purchases?: ProductPurchaseUncheckedUpdateManyWithoutUserNestedInput
@@ -80438,6 +82992,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
     product_purchases?: ProductPurchaseCreateNestedManyWithoutUserInput
@@ -80479,6 +83034,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
     product_purchases?: ProductPurchaseUncheckedCreateNestedManyWithoutUserInput
@@ -80638,6 +83194,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
     product_purchases?: ProductPurchaseUpdateManyWithoutUserNestedInput
@@ -80679,6 +83236,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
     product_purchases?: ProductPurchaseUncheckedUpdateManyWithoutUserNestedInput
@@ -80834,6 +83392,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     product_purchases?: ProductPurchaseCreateNestedManyWithoutUserInput
@@ -80875,6 +83434,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     product_purchases?: ProductPurchaseUncheckedCreateNestedManyWithoutUserInput
@@ -80906,6 +83466,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetCreateNestedManyWithoutCategoryInput
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutCategoryInput
     business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_categoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryUncheckedCreateWithoutProductsInput = {
@@ -80922,6 +83483,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUncheckedCreateNestedManyWithoutCategoryInput
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutCategoryInput
     business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_categoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryCreateOrConnectWithoutProductsInput = {
@@ -80940,6 +83502,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetCreateNestedManyWithoutSubcategoryInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutSubcategoryInput
     business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_subcategoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryUncheckedCreateWithoutProductsInput = {
@@ -80954,6 +83517,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUncheckedCreateNestedManyWithoutSubcategoryInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutSubcategoryInput
     business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_subcategoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryCreateOrConnectWithoutProductsInput = {
@@ -81079,6 +83643,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     product_purchases?: ProductPurchaseUpdateManyWithoutUserNestedInput
@@ -81120,6 +83685,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     product_purchases?: ProductPurchaseUncheckedUpdateManyWithoutUserNestedInput
@@ -81157,6 +83723,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUpdateManyWithoutCategoryNestedInput
     hidden_categories?: HiddenCategoryUpdateManyWithoutCategoryNestedInput
     business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_categoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseCategoryUncheckedUpdateWithoutProductsInput = {
@@ -81173,6 +83740,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUncheckedUpdateManyWithoutCategoryNestedInput
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutCategoryNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_categoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseSubcategoryUpsertWithoutProductsInput = {
@@ -81197,6 +83765,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUpdateManyWithoutSubcategoryNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutSubcategoryNestedInput
     business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_subcategoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type ExpenseSubcategoryUncheckedUpdateWithoutProductsInput = {
@@ -81211,6 +83780,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUncheckedUpdateManyWithoutSubcategoryNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutSubcategoryNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_subcategoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type ExpenseReceiptItemUpsertWithWhereUniqueWithoutProductInput = {
@@ -81412,6 +83982,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -81453,6 +84024,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -81595,6 +84167,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -81636,6 +84209,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -81774,6 +84348,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -81815,6 +84390,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -81904,6 +84480,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -81945,6 +84522,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -82001,6 +84579,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -82042,6 +84621,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -82151,6 +84731,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -82192,6 +84773,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -82291,6 +84873,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -82332,6 +84915,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -82417,6 +85001,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -82458,6 +85043,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -82784,6 +85370,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -82825,6 +85412,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -82936,6 +85524,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -82977,6 +85566,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -83049,6 +85639,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -83090,6 +85681,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -83178,6 +85770,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -83219,6 +85812,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -83274,6 +85868,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -83315,6 +85910,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -83409,6 +86005,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -83450,6 +86047,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -83534,6 +86132,7 @@ export namespace Prisma {
     subcategories?: ExpenseSubcategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -83575,6 +86174,7 @@ export namespace Prisma {
     subcategories?: ExpenseSubcategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -83607,6 +86207,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetCreateNestedManyWithoutCategoryInput
     products?: ExpenseProductCreateNestedManyWithoutCategoryInput
     business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_categoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryUncheckedCreateWithoutHidden_categoriesInput = {
@@ -83623,6 +86224,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUncheckedCreateNestedManyWithoutCategoryInput
     products?: ExpenseProductUncheckedCreateNestedManyWithoutCategoryInput
     business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_categoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryCreateOrConnectWithoutHidden_categoriesInput = {
@@ -83667,6 +86269,7 @@ export namespace Prisma {
     subcategories?: ExpenseSubcategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -83708,6 +86311,7 @@ export namespace Prisma {
     subcategories?: ExpenseSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -83746,6 +86350,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUpdateManyWithoutCategoryNestedInput
     products?: ExpenseProductUpdateManyWithoutCategoryNestedInput
     business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_categoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseCategoryUncheckedUpdateWithoutHidden_categoriesInput = {
@@ -83762,6 +86367,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUncheckedUpdateManyWithoutCategoryNestedInput
     products?: ExpenseProductUncheckedUpdateManyWithoutCategoryNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_categoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutCategoryNestedInput
   }
 
   export type UserCreateWithoutHidden_subcategoriesInput = {
@@ -83790,6 +86396,7 @@ export namespace Prisma {
     subcategories?: ExpenseSubcategoryCreateNestedManyWithoutUserInput
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -83831,6 +86438,7 @@ export namespace Prisma {
     subcategories?: ExpenseSubcategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -83861,6 +86469,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetCreateNestedManyWithoutSubcategoryInput
     products?: ExpenseProductCreateNestedManyWithoutSubcategoryInput
     business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_subcategoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryUncheckedCreateWithoutHidden_subcategoriesInput = {
@@ -83875,6 +86484,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUncheckedCreateNestedManyWithoutSubcategoryInput
     products?: ExpenseProductUncheckedCreateNestedManyWithoutSubcategoryInput
     business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_subcategoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryCreateOrConnectWithoutHidden_subcategoriesInput = {
@@ -83919,6 +86529,7 @@ export namespace Prisma {
     subcategories?: ExpenseSubcategoryUpdateManyWithoutUserNestedInput
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -83960,6 +86571,7 @@ export namespace Prisma {
     subcategories?: ExpenseSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -83996,6 +86608,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUpdateManyWithoutSubcategoryNestedInput
     products?: ExpenseProductUpdateManyWithoutSubcategoryNestedInput
     business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_subcategoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type ExpenseSubcategoryUncheckedUpdateWithoutHidden_subcategoriesInput = {
@@ -84010,6 +86623,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUncheckedUpdateManyWithoutSubcategoryNestedInput
     products?: ExpenseProductUncheckedUpdateManyWithoutSubcategoryNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_subcategoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type UserCreateWithoutBusiness_settingsInput = {
@@ -84038,6 +86652,7 @@ export namespace Prisma {
     subcategories?: ExpenseSubcategoryCreateNestedManyWithoutUserInput
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -84079,6 +86694,7 @@ export namespace Prisma {
     subcategories?: ExpenseSubcategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -84111,6 +86727,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetCreateNestedManyWithoutCategoryInput
     products?: ExpenseProductCreateNestedManyWithoutCategoryInput
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutCategoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryUncheckedCreateWithoutBusiness_settingsInput = {
@@ -84127,6 +86744,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUncheckedCreateNestedManyWithoutCategoryInput
     products?: ExpenseProductUncheckedCreateNestedManyWithoutCategoryInput
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutCategoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutCategoryInput
   }
 
   export type ExpenseCategoryCreateOrConnectWithoutBusiness_settingsInput = {
@@ -84145,6 +86763,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetCreateNestedManyWithoutSubcategoryInput
     products?: ExpenseProductCreateNestedManyWithoutSubcategoryInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutSubcategoryInput
+    predictions?: ExpensePredictionCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryUncheckedCreateWithoutBusiness_settingsInput = {
@@ -84159,6 +86778,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUncheckedCreateNestedManyWithoutSubcategoryInput
     products?: ExpenseProductUncheckedCreateNestedManyWithoutSubcategoryInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutSubcategoryInput
+    predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutSubcategoryInput
   }
 
   export type ExpenseSubcategoryCreateOrConnectWithoutBusiness_settingsInput = {
@@ -84203,6 +86823,7 @@ export namespace Prisma {
     subcategories?: ExpenseSubcategoryUpdateManyWithoutUserNestedInput
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -84244,6 +86865,7 @@ export namespace Prisma {
     subcategories?: ExpenseSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -84282,6 +86904,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUpdateManyWithoutCategoryNestedInput
     products?: ExpenseProductUpdateManyWithoutCategoryNestedInput
     hidden_categories?: HiddenCategoryUpdateManyWithoutCategoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseCategoryUncheckedUpdateWithoutBusiness_settingsInput = {
@@ -84298,6 +86921,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUncheckedUpdateManyWithoutCategoryNestedInput
     products?: ExpenseProductUncheckedUpdateManyWithoutCategoryNestedInput
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutCategoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseSubcategoryUpsertWithoutBusiness_settingsInput = {
@@ -84322,6 +86946,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUpdateManyWithoutSubcategoryNestedInput
     products?: ExpenseProductUpdateManyWithoutSubcategoryNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutSubcategoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type ExpenseSubcategoryUncheckedUpdateWithoutBusiness_settingsInput = {
@@ -84336,6 +86961,7 @@ export namespace Prisma {
     entry_presets?: ExpenseEntryPresetUncheckedUpdateManyWithoutSubcategoryNestedInput
     products?: ExpenseProductUncheckedUpdateManyWithoutSubcategoryNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutSubcategoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type UserCreateWithoutChat_conversationsInput = {
@@ -84365,6 +86991,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -84406,6 +87033,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -84521,6 +87149,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -84562,6 +87191,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -84669,6 +87299,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -84710,6 +87341,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -84801,6 +87433,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -84842,6 +87475,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -85136,6 +87770,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
@@ -85177,6 +87812,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
     hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
     business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_predictions?: ExpensePredictionUncheckedCreateNestedManyWithoutUserInput
     expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
     expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
     expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
@@ -85327,6 +87963,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
@@ -85368,6 +88005,7 @@ export namespace Prisma {
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_predictions?: ExpensePredictionUncheckedUpdateManyWithoutUserNestedInput
     expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
     expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
     expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
@@ -86178,6 +88816,344 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type UserCreateWithoutExpense_predictionsInput = {
+    uuid?: string
+    email: string
+    phone?: string | null
+    password: string
+    first_name: string
+    last_name: string
+    role: $Enums.AuthRole
+    date?: string | null
+    is_admin?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    activities?: ActivityCreateNestedManyWithoutUserInput
+    schedule_slots?: ScheduleSlotCreateNestedManyWithoutUserInput
+    activity_schedules?: ActivityScheduleCreateNestedManyWithoutUserInput
+    activity_logs?: ActivityLogCreateNestedManyWithoutUserInput
+    activity_occurrences?: ActivityOccurrenceCreateNestedManyWithoutUserInput
+    hidden_activities?: HiddenActivityCreateNestedManyWithoutUserInput
+    expense_accounts?: ExpenseAccountCreateNestedManyWithoutUserInput
+    expense_entries?: ExpenseEntryCreateNestedManyWithoutUserInput
+    expense_entry_presets?: ExpenseEntryPresetCreateNestedManyWithoutUserInput
+    expense_tags?: ExpenseTagCreateNestedManyWithoutUserInput
+    categories?: ExpenseCategoryCreateNestedManyWithoutUserInput
+    subcategories?: ExpenseSubcategoryCreateNestedManyWithoutUserInput
+    hidden_categories?: HiddenCategoryCreateNestedManyWithoutUserInput
+    hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutUserInput
+    business_settings?: BusinessSettingsCreateNestedOneWithoutUserInput
+    expense_receipts?: ExpenseReceiptCreateNestedManyWithoutUserInput
+    expense_stores?: ExpenseStoreCreateNestedManyWithoutUserInput
+    expense_products?: ExpenseProductCreateNestedManyWithoutUserInput
+    product_purchases?: ProductPurchaseCreateNestedManyWithoutUserInput
+    muscle_groups?: MuscleGroupCreateNestedManyWithoutUserInput
+    exercises?: ExerciseCreateNestedManyWithoutUserInput
+    workouts?: WorkoutCreateNestedManyWithoutUserInput
+    notes?: NoteCreateNestedManyWithoutUserInput
+    note_tags?: NoteTagCreateNestedManyWithoutUserInput
+    flash_card_groups?: FlashCardGroupCreateNestedManyWithoutUserInput
+    quiz_groups?: QuizGroupCreateNestedManyWithoutUserInput
+    chat_conversations?: ChatConversationCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutExpense_predictionsInput = {
+    id?: number
+    uuid?: string
+    email: string
+    phone?: string | null
+    password: string
+    first_name: string
+    last_name: string
+    role: $Enums.AuthRole
+    date?: string | null
+    is_admin?: boolean
+    created_at?: Date | string
+    updated_at?: Date | string
+    activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    schedule_slots?: ScheduleSlotUncheckedCreateNestedManyWithoutUserInput
+    activity_schedules?: ActivityScheduleUncheckedCreateNestedManyWithoutUserInput
+    activity_logs?: ActivityLogUncheckedCreateNestedManyWithoutUserInput
+    activity_occurrences?: ActivityOccurrenceUncheckedCreateNestedManyWithoutUserInput
+    hidden_activities?: HiddenActivityUncheckedCreateNestedManyWithoutUserInput
+    expense_accounts?: ExpenseAccountUncheckedCreateNestedManyWithoutUserInput
+    expense_entries?: ExpenseEntryUncheckedCreateNestedManyWithoutUserInput
+    expense_entry_presets?: ExpenseEntryPresetUncheckedCreateNestedManyWithoutUserInput
+    expense_tags?: ExpenseTagUncheckedCreateNestedManyWithoutUserInput
+    categories?: ExpenseCategoryUncheckedCreateNestedManyWithoutUserInput
+    subcategories?: ExpenseSubcategoryUncheckedCreateNestedManyWithoutUserInput
+    hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutUserInput
+    hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutUserInput
+    business_settings?: BusinessSettingsUncheckedCreateNestedOneWithoutUserInput
+    expense_receipts?: ExpenseReceiptUncheckedCreateNestedManyWithoutUserInput
+    expense_stores?: ExpenseStoreUncheckedCreateNestedManyWithoutUserInput
+    expense_products?: ExpenseProductUncheckedCreateNestedManyWithoutUserInput
+    product_purchases?: ProductPurchaseUncheckedCreateNestedManyWithoutUserInput
+    muscle_groups?: MuscleGroupUncheckedCreateNestedManyWithoutUserInput
+    exercises?: ExerciseUncheckedCreateNestedManyWithoutUserInput
+    workouts?: WorkoutUncheckedCreateNestedManyWithoutUserInput
+    notes?: NoteUncheckedCreateNestedManyWithoutUserInput
+    note_tags?: NoteTagUncheckedCreateNestedManyWithoutUserInput
+    flash_card_groups?: FlashCardGroupUncheckedCreateNestedManyWithoutUserInput
+    quiz_groups?: QuizGroupUncheckedCreateNestedManyWithoutUserInput
+    chat_conversations?: ChatConversationUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutExpense_predictionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutExpense_predictionsInput, UserUncheckedCreateWithoutExpense_predictionsInput>
+  }
+
+  export type ExpenseCategoryCreateWithoutPredictionsInput = {
+    uuid?: string
+    name: string
+    icon?: string | null
+    color?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    user?: UserCreateNestedOneWithoutCategoriesInput
+    subcategories?: ExpenseSubcategoryCreateNestedManyWithoutCategoryInput
+    entries?: ExpenseEntryCreateNestedManyWithoutCategoryInput
+    entry_presets?: ExpenseEntryPresetCreateNestedManyWithoutCategoryInput
+    products?: ExpenseProductCreateNestedManyWithoutCategoryInput
+    hidden_categories?: HiddenCategoryCreateNestedManyWithoutCategoryInput
+    business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_categoryInput
+  }
+
+  export type ExpenseCategoryUncheckedCreateWithoutPredictionsInput = {
+    id?: number
+    uuid?: string
+    user_uuid?: string | null
+    name: string
+    icon?: string | null
+    color?: string | null
+    created_at?: Date | string
+    updated_at?: Date | string
+    subcategories?: ExpenseSubcategoryUncheckedCreateNestedManyWithoutCategoryInput
+    entries?: ExpenseEntryUncheckedCreateNestedManyWithoutCategoryInput
+    entry_presets?: ExpenseEntryPresetUncheckedCreateNestedManyWithoutCategoryInput
+    products?: ExpenseProductUncheckedCreateNestedManyWithoutCategoryInput
+    hidden_categories?: HiddenCategoryUncheckedCreateNestedManyWithoutCategoryInput
+    business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_categoryInput
+  }
+
+  export type ExpenseCategoryCreateOrConnectWithoutPredictionsInput = {
+    where: ExpenseCategoryWhereUniqueInput
+    create: XOR<ExpenseCategoryCreateWithoutPredictionsInput, ExpenseCategoryUncheckedCreateWithoutPredictionsInput>
+  }
+
+  export type ExpenseSubcategoryCreateWithoutPredictionsInput = {
+    uuid?: string
+    name: string
+    created_at?: Date | string
+    updated_at?: Date | string
+    user?: UserCreateNestedOneWithoutSubcategoriesInput
+    category: ExpenseCategoryCreateNestedOneWithoutSubcategoriesInput
+    entries?: ExpenseEntryCreateNestedManyWithoutSubcategoryInput
+    entry_presets?: ExpenseEntryPresetCreateNestedManyWithoutSubcategoryInput
+    products?: ExpenseProductCreateNestedManyWithoutSubcategoryInput
+    hidden_subcategories?: HiddenSubcategoryCreateNestedManyWithoutSubcategoryInput
+    business_settings?: BusinessSettingsCreateNestedManyWithoutVat_payment_subcategoryInput
+  }
+
+  export type ExpenseSubcategoryUncheckedCreateWithoutPredictionsInput = {
+    id?: number
+    uuid?: string
+    user_uuid?: string | null
+    category_uuid: string
+    name: string
+    created_at?: Date | string
+    updated_at?: Date | string
+    entries?: ExpenseEntryUncheckedCreateNestedManyWithoutSubcategoryInput
+    entry_presets?: ExpenseEntryPresetUncheckedCreateNestedManyWithoutSubcategoryInput
+    products?: ExpenseProductUncheckedCreateNestedManyWithoutSubcategoryInput
+    hidden_subcategories?: HiddenSubcategoryUncheckedCreateNestedManyWithoutSubcategoryInput
+    business_settings?: BusinessSettingsUncheckedCreateNestedManyWithoutVat_payment_subcategoryInput
+  }
+
+  export type ExpenseSubcategoryCreateOrConnectWithoutPredictionsInput = {
+    where: ExpenseSubcategoryWhereUniqueInput
+    create: XOR<ExpenseSubcategoryCreateWithoutPredictionsInput, ExpenseSubcategoryUncheckedCreateWithoutPredictionsInput>
+  }
+
+  export type UserUpsertWithoutExpense_predictionsInput = {
+    update: XOR<UserUpdateWithoutExpense_predictionsInput, UserUncheckedUpdateWithoutExpense_predictionsInput>
+    create: XOR<UserCreateWithoutExpense_predictionsInput, UserUncheckedCreateWithoutExpense_predictionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutExpense_predictionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutExpense_predictionsInput, UserUncheckedUpdateWithoutExpense_predictionsInput>
+  }
+
+  export type UserUpdateWithoutExpense_predictionsInput = {
+    uuid?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    first_name?: StringFieldUpdateOperationsInput | string
+    last_name?: StringFieldUpdateOperationsInput | string
+    role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
+    date?: NullableStringFieldUpdateOperationsInput | string | null
+    is_admin?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: ActivityUpdateManyWithoutUserNestedInput
+    schedule_slots?: ScheduleSlotUpdateManyWithoutUserNestedInput
+    activity_schedules?: ActivityScheduleUpdateManyWithoutUserNestedInput
+    activity_logs?: ActivityLogUpdateManyWithoutUserNestedInput
+    activity_occurrences?: ActivityOccurrenceUpdateManyWithoutUserNestedInput
+    hidden_activities?: HiddenActivityUpdateManyWithoutUserNestedInput
+    expense_accounts?: ExpenseAccountUpdateManyWithoutUserNestedInput
+    expense_entries?: ExpenseEntryUpdateManyWithoutUserNestedInput
+    expense_entry_presets?: ExpenseEntryPresetUpdateManyWithoutUserNestedInput
+    expense_tags?: ExpenseTagUpdateManyWithoutUserNestedInput
+    categories?: ExpenseCategoryUpdateManyWithoutUserNestedInput
+    subcategories?: ExpenseSubcategoryUpdateManyWithoutUserNestedInput
+    hidden_categories?: HiddenCategoryUpdateManyWithoutUserNestedInput
+    hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutUserNestedInput
+    business_settings?: BusinessSettingsUpdateOneWithoutUserNestedInput
+    expense_receipts?: ExpenseReceiptUpdateManyWithoutUserNestedInput
+    expense_stores?: ExpenseStoreUpdateManyWithoutUserNestedInput
+    expense_products?: ExpenseProductUpdateManyWithoutUserNestedInput
+    product_purchases?: ProductPurchaseUpdateManyWithoutUserNestedInput
+    muscle_groups?: MuscleGroupUpdateManyWithoutUserNestedInput
+    exercises?: ExerciseUpdateManyWithoutUserNestedInput
+    workouts?: WorkoutUpdateManyWithoutUserNestedInput
+    notes?: NoteUpdateManyWithoutUserNestedInput
+    note_tags?: NoteTagUpdateManyWithoutUserNestedInput
+    flash_card_groups?: FlashCardGroupUpdateManyWithoutUserNestedInput
+    quiz_groups?: QuizGroupUpdateManyWithoutUserNestedInput
+    chat_conversations?: ChatConversationUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutExpense_predictionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    first_name?: StringFieldUpdateOperationsInput | string
+    last_name?: StringFieldUpdateOperationsInput | string
+    role?: EnumAuthRoleFieldUpdateOperationsInput | $Enums.AuthRole
+    date?: NullableStringFieldUpdateOperationsInput | string | null
+    is_admin?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    schedule_slots?: ScheduleSlotUncheckedUpdateManyWithoutUserNestedInput
+    activity_schedules?: ActivityScheduleUncheckedUpdateManyWithoutUserNestedInput
+    activity_logs?: ActivityLogUncheckedUpdateManyWithoutUserNestedInput
+    activity_occurrences?: ActivityOccurrenceUncheckedUpdateManyWithoutUserNestedInput
+    hidden_activities?: HiddenActivityUncheckedUpdateManyWithoutUserNestedInput
+    expense_accounts?: ExpenseAccountUncheckedUpdateManyWithoutUserNestedInput
+    expense_entries?: ExpenseEntryUncheckedUpdateManyWithoutUserNestedInput
+    expense_entry_presets?: ExpenseEntryPresetUncheckedUpdateManyWithoutUserNestedInput
+    expense_tags?: ExpenseTagUncheckedUpdateManyWithoutUserNestedInput
+    categories?: ExpenseCategoryUncheckedUpdateManyWithoutUserNestedInput
+    subcategories?: ExpenseSubcategoryUncheckedUpdateManyWithoutUserNestedInput
+    hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutUserNestedInput
+    hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutUserNestedInput
+    business_settings?: BusinessSettingsUncheckedUpdateOneWithoutUserNestedInput
+    expense_receipts?: ExpenseReceiptUncheckedUpdateManyWithoutUserNestedInput
+    expense_stores?: ExpenseStoreUncheckedUpdateManyWithoutUserNestedInput
+    expense_products?: ExpenseProductUncheckedUpdateManyWithoutUserNestedInput
+    product_purchases?: ProductPurchaseUncheckedUpdateManyWithoutUserNestedInput
+    muscle_groups?: MuscleGroupUncheckedUpdateManyWithoutUserNestedInput
+    exercises?: ExerciseUncheckedUpdateManyWithoutUserNestedInput
+    workouts?: WorkoutUncheckedUpdateManyWithoutUserNestedInput
+    notes?: NoteUncheckedUpdateManyWithoutUserNestedInput
+    note_tags?: NoteTagUncheckedUpdateManyWithoutUserNestedInput
+    flash_card_groups?: FlashCardGroupUncheckedUpdateManyWithoutUserNestedInput
+    quiz_groups?: QuizGroupUncheckedUpdateManyWithoutUserNestedInput
+    chat_conversations?: ChatConversationUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ExpenseCategoryUpsertWithoutPredictionsInput = {
+    update: XOR<ExpenseCategoryUpdateWithoutPredictionsInput, ExpenseCategoryUncheckedUpdateWithoutPredictionsInput>
+    create: XOR<ExpenseCategoryCreateWithoutPredictionsInput, ExpenseCategoryUncheckedCreateWithoutPredictionsInput>
+    where?: ExpenseCategoryWhereInput
+  }
+
+  export type ExpenseCategoryUpdateToOneWithWhereWithoutPredictionsInput = {
+    where?: ExpenseCategoryWhereInput
+    data: XOR<ExpenseCategoryUpdateWithoutPredictionsInput, ExpenseCategoryUncheckedUpdateWithoutPredictionsInput>
+  }
+
+  export type ExpenseCategoryUpdateWithoutPredictionsInput = {
+    uuid?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    icon?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneWithoutCategoriesNestedInput
+    subcategories?: ExpenseSubcategoryUpdateManyWithoutCategoryNestedInput
+    entries?: ExpenseEntryUpdateManyWithoutCategoryNestedInput
+    entry_presets?: ExpenseEntryPresetUpdateManyWithoutCategoryNestedInput
+    products?: ExpenseProductUpdateManyWithoutCategoryNestedInput
+    hidden_categories?: HiddenCategoryUpdateManyWithoutCategoryNestedInput
+    business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_categoryNestedInput
+  }
+
+  export type ExpenseCategoryUncheckedUpdateWithoutPredictionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    icon?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    subcategories?: ExpenseSubcategoryUncheckedUpdateManyWithoutCategoryNestedInput
+    entries?: ExpenseEntryUncheckedUpdateManyWithoutCategoryNestedInput
+    entry_presets?: ExpenseEntryPresetUncheckedUpdateManyWithoutCategoryNestedInput
+    products?: ExpenseProductUncheckedUpdateManyWithoutCategoryNestedInput
+    hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutCategoryNestedInput
+    business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_categoryNestedInput
+  }
+
+  export type ExpenseSubcategoryUpsertWithoutPredictionsInput = {
+    update: XOR<ExpenseSubcategoryUpdateWithoutPredictionsInput, ExpenseSubcategoryUncheckedUpdateWithoutPredictionsInput>
+    create: XOR<ExpenseSubcategoryCreateWithoutPredictionsInput, ExpenseSubcategoryUncheckedCreateWithoutPredictionsInput>
+    where?: ExpenseSubcategoryWhereInput
+  }
+
+  export type ExpenseSubcategoryUpdateToOneWithWhereWithoutPredictionsInput = {
+    where?: ExpenseSubcategoryWhereInput
+    data: XOR<ExpenseSubcategoryUpdateWithoutPredictionsInput, ExpenseSubcategoryUncheckedUpdateWithoutPredictionsInput>
+  }
+
+  export type ExpenseSubcategoryUpdateWithoutPredictionsInput = {
+    uuid?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneWithoutSubcategoriesNestedInput
+    category?: ExpenseCategoryUpdateOneRequiredWithoutSubcategoriesNestedInput
+    entries?: ExpenseEntryUpdateManyWithoutSubcategoryNestedInput
+    entry_presets?: ExpenseEntryPresetUpdateManyWithoutSubcategoryNestedInput
+    products?: ExpenseProductUpdateManyWithoutSubcategoryNestedInput
+    hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutSubcategoryNestedInput
+    business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_subcategoryNestedInput
+  }
+
+  export type ExpenseSubcategoryUncheckedUpdateWithoutPredictionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    user_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    category_uuid?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    entries?: ExpenseEntryUncheckedUpdateManyWithoutSubcategoryNestedInput
+    entry_presets?: ExpenseEntryPresetUncheckedUpdateManyWithoutSubcategoryNestedInput
+    products?: ExpenseProductUncheckedUpdateManyWithoutSubcategoryNestedInput
+    hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutSubcategoryNestedInput
+    business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_subcategoryNestedInput
+  }
+
   export type ActivityCreateManyUserInput = {
     id?: number
     uuid?: string
@@ -86357,6 +89333,28 @@ export namespace Prisma {
     subcategory_uuid: string
     created_at?: Date | string
     updated_at?: Date | string
+  }
+
+  export type ExpensePredictionCreateManyUserInput = {
+    id?: number
+    uuid?: string
+    level: $Enums.ExpensePredictionLevel
+    category_uuid: string
+    subcategory_uuid?: string | null
+    predicted_date: Date | string
+    window_start: Date | string
+    window_end: Date | string
+    predicted_amount: Decimal | DecimalJsLike | number | string
+    amount_min: Decimal | DecimalJsLike | number | string
+    amount_max: Decimal | DecimalJsLike | number | string
+    confidence: Decimal | DecimalJsLike | number | string
+    occurrences: number
+    avg_interval_days: Decimal | DecimalJsLike | number | string
+    last_occurrence_at: Date | string
+    time_start_minute?: number | null
+    time_end_minute?: number | null
+    time_confidence?: Decimal | DecimalJsLike | number | string | null
+    computed_at?: Date | string
   }
 
   export type ExpenseReceiptCreateManyUserInput = {
@@ -86997,6 +89995,7 @@ export namespace Prisma {
     products?: ExpenseProductUpdateManyWithoutCategoryNestedInput
     hidden_categories?: HiddenCategoryUpdateManyWithoutCategoryNestedInput
     business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_categoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseCategoryUncheckedUpdateWithoutUserInput = {
@@ -87013,6 +90012,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedUpdateManyWithoutCategoryNestedInput
     hidden_categories?: HiddenCategoryUncheckedUpdateManyWithoutCategoryNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_categoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutCategoryNestedInput
   }
 
   export type ExpenseCategoryUncheckedUpdateManyWithoutUserInput = {
@@ -87036,6 +90036,7 @@ export namespace Prisma {
     products?: ExpenseProductUpdateManyWithoutSubcategoryNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutSubcategoryNestedInput
     business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_subcategoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type ExpenseSubcategoryUncheckedUpdateWithoutUserInput = {
@@ -87050,6 +90051,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedUpdateManyWithoutSubcategoryNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutSubcategoryNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_subcategoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type ExpenseSubcategoryUncheckedUpdateManyWithoutUserInput = {
@@ -87105,6 +90107,71 @@ export namespace Prisma {
     subcategory_uuid?: StringFieldUpdateOperationsInput | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpensePredictionUpdateWithoutUserInput = {
+    uuid?: StringFieldUpdateOperationsInput | string
+    level?: EnumExpensePredictionLevelFieldUpdateOperationsInput | $Enums.ExpensePredictionLevel
+    predicted_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_start?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_end?: DateTimeFieldUpdateOperationsInput | Date | string
+    predicted_amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFieldUpdateOperationsInput | number
+    avg_interval_days?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    time_start_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_end_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_confidence?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    category?: ExpenseCategoryUpdateOneRequiredWithoutPredictionsNestedInput
+    subcategory?: ExpenseSubcategoryUpdateOneWithoutPredictionsNestedInput
+  }
+
+  export type ExpensePredictionUncheckedUpdateWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    level?: EnumExpensePredictionLevelFieldUpdateOperationsInput | $Enums.ExpensePredictionLevel
+    category_uuid?: StringFieldUpdateOperationsInput | string
+    subcategory_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    predicted_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_start?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_end?: DateTimeFieldUpdateOperationsInput | Date | string
+    predicted_amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFieldUpdateOperationsInput | number
+    avg_interval_days?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    time_start_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_end_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_confidence?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpensePredictionUncheckedUpdateManyWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    level?: EnumExpensePredictionLevelFieldUpdateOperationsInput | $Enums.ExpensePredictionLevel
+    category_uuid?: StringFieldUpdateOperationsInput | string
+    subcategory_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    predicted_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_start?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_end?: DateTimeFieldUpdateOperationsInput | Date | string
+    predicted_amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFieldUpdateOperationsInput | number
+    avg_interval_days?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    time_start_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_end_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_confidence?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ExpenseReceiptUpdateWithoutUserInput = {
@@ -88469,6 +91536,28 @@ export namespace Prisma {
     updated_at?: Date | string
   }
 
+  export type ExpensePredictionCreateManyCategoryInput = {
+    id?: number
+    uuid?: string
+    user_uuid: string
+    level: $Enums.ExpensePredictionLevel
+    subcategory_uuid?: string | null
+    predicted_date: Date | string
+    window_start: Date | string
+    window_end: Date | string
+    predicted_amount: Decimal | DecimalJsLike | number | string
+    amount_min: Decimal | DecimalJsLike | number | string
+    amount_max: Decimal | DecimalJsLike | number | string
+    confidence: Decimal | DecimalJsLike | number | string
+    occurrences: number
+    avg_interval_days: Decimal | DecimalJsLike | number | string
+    last_occurrence_at: Date | string
+    time_start_minute?: number | null
+    time_end_minute?: number | null
+    time_confidence?: Decimal | DecimalJsLike | number | string | null
+    computed_at?: Date | string
+  }
+
   export type ExpenseSubcategoryUpdateWithoutCategoryInput = {
     uuid?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -88480,6 +91569,7 @@ export namespace Prisma {
     products?: ExpenseProductUpdateManyWithoutSubcategoryNestedInput
     hidden_subcategories?: HiddenSubcategoryUpdateManyWithoutSubcategoryNestedInput
     business_settings?: BusinessSettingsUpdateManyWithoutVat_payment_subcategoryNestedInput
+    predictions?: ExpensePredictionUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type ExpenseSubcategoryUncheckedUpdateWithoutCategoryInput = {
@@ -88494,6 +91584,7 @@ export namespace Prisma {
     products?: ExpenseProductUncheckedUpdateManyWithoutSubcategoryNestedInput
     hidden_subcategories?: HiddenSubcategoryUncheckedUpdateManyWithoutSubcategoryNestedInput
     business_settings?: BusinessSettingsUncheckedUpdateManyWithoutVat_payment_subcategoryNestedInput
+    predictions?: ExpensePredictionUncheckedUpdateManyWithoutSubcategoryNestedInput
   }
 
   export type ExpenseSubcategoryUncheckedUpdateManyWithoutCategoryInput = {
@@ -88733,6 +91824,71 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ExpensePredictionUpdateWithoutCategoryInput = {
+    uuid?: StringFieldUpdateOperationsInput | string
+    level?: EnumExpensePredictionLevelFieldUpdateOperationsInput | $Enums.ExpensePredictionLevel
+    predicted_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_start?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_end?: DateTimeFieldUpdateOperationsInput | Date | string
+    predicted_amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFieldUpdateOperationsInput | number
+    avg_interval_days?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    time_start_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_end_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_confidence?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutExpense_predictionsNestedInput
+    subcategory?: ExpenseSubcategoryUpdateOneWithoutPredictionsNestedInput
+  }
+
+  export type ExpensePredictionUncheckedUpdateWithoutCategoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    user_uuid?: StringFieldUpdateOperationsInput | string
+    level?: EnumExpensePredictionLevelFieldUpdateOperationsInput | $Enums.ExpensePredictionLevel
+    subcategory_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    predicted_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_start?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_end?: DateTimeFieldUpdateOperationsInput | Date | string
+    predicted_amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFieldUpdateOperationsInput | number
+    avg_interval_days?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    time_start_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_end_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_confidence?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpensePredictionUncheckedUpdateManyWithoutCategoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    user_uuid?: StringFieldUpdateOperationsInput | string
+    level?: EnumExpensePredictionLevelFieldUpdateOperationsInput | $Enums.ExpensePredictionLevel
+    subcategory_uuid?: NullableStringFieldUpdateOperationsInput | string | null
+    predicted_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_start?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_end?: DateTimeFieldUpdateOperationsInput | Date | string
+    predicted_amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFieldUpdateOperationsInput | number
+    avg_interval_days?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    time_start_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_end_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_confidence?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ExpenseEntryCreateManySubcategoryInput = {
     id?: number
     uuid?: string
@@ -88804,6 +91960,28 @@ export namespace Prisma {
     vat_payment_category_uuid?: string | null
     created_at?: Date | string
     updated_at?: Date | string
+  }
+
+  export type ExpensePredictionCreateManySubcategoryInput = {
+    id?: number
+    uuid?: string
+    user_uuid: string
+    level: $Enums.ExpensePredictionLevel
+    category_uuid: string
+    predicted_date: Date | string
+    window_start: Date | string
+    window_end: Date | string
+    predicted_amount: Decimal | DecimalJsLike | number | string
+    amount_min: Decimal | DecimalJsLike | number | string
+    amount_max: Decimal | DecimalJsLike | number | string
+    confidence: Decimal | DecimalJsLike | number | string
+    occurrences: number
+    avg_interval_days: Decimal | DecimalJsLike | number | string
+    last_occurrence_at: Date | string
+    time_start_minute?: number | null
+    time_end_minute?: number | null
+    time_confidence?: Decimal | DecimalJsLike | number | string | null
+    computed_at?: Date | string
   }
 
   export type ExpenseEntryUpdateWithoutSubcategoryInput = {
@@ -89032,6 +92210,71 @@ export namespace Prisma {
     vat_payment_category_uuid?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpensePredictionUpdateWithoutSubcategoryInput = {
+    uuid?: StringFieldUpdateOperationsInput | string
+    level?: EnumExpensePredictionLevelFieldUpdateOperationsInput | $Enums.ExpensePredictionLevel
+    predicted_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_start?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_end?: DateTimeFieldUpdateOperationsInput | Date | string
+    predicted_amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFieldUpdateOperationsInput | number
+    avg_interval_days?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    time_start_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_end_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_confidence?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutExpense_predictionsNestedInput
+    category?: ExpenseCategoryUpdateOneRequiredWithoutPredictionsNestedInput
+  }
+
+  export type ExpensePredictionUncheckedUpdateWithoutSubcategoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    user_uuid?: StringFieldUpdateOperationsInput | string
+    level?: EnumExpensePredictionLevelFieldUpdateOperationsInput | $Enums.ExpensePredictionLevel
+    category_uuid?: StringFieldUpdateOperationsInput | string
+    predicted_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_start?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_end?: DateTimeFieldUpdateOperationsInput | Date | string
+    predicted_amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFieldUpdateOperationsInput | number
+    avg_interval_days?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    time_start_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_end_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_confidence?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpensePredictionUncheckedUpdateManyWithoutSubcategoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    uuid?: StringFieldUpdateOperationsInput | string
+    user_uuid?: StringFieldUpdateOperationsInput | string
+    level?: EnumExpensePredictionLevelFieldUpdateOperationsInput | $Enums.ExpensePredictionLevel
+    category_uuid?: StringFieldUpdateOperationsInput | string
+    predicted_date?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_start?: DateTimeFieldUpdateOperationsInput | Date | string
+    window_end?: DateTimeFieldUpdateOperationsInput | Date | string
+    predicted_amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    amount_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    confidence?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    occurrences?: IntFieldUpdateOperationsInput | number
+    avg_interval_days?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    last_occurrence_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    time_start_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_end_minute?: NullableIntFieldUpdateOperationsInput | number | null
+    time_confidence?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    computed_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ExpenseTagUpdateWithoutEntriesInput = {

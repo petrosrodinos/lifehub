@@ -12,7 +12,7 @@ export type CategoryAnalyticsQueryType = z.infer<typeof CategoryAnalyticsQuerySc
 
 export const TransactionTrendQuerySchema = z.object({
   type: z.nativeEnum(ExpenseEntryType),
-  category_uuid: z.string().uuid(),
+  category_uuid: z.string().uuid().optional(),
   subcategory_uuid: z.string().uuid().optional(),
   from_date: z.string().optional().transform((val) => val && val.length > 0 ? new Date(val) : undefined),
   to_date: z.string().optional().transform((val) => val && val.length > 0 ? new Date(val) : undefined),

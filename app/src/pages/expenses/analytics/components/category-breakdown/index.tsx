@@ -33,7 +33,7 @@ export function CategoryBreakdown() {
 
   const trendParams = {
     type: selectedType,
-    category_uuid: trendCategoryUuid,
+    category_uuid: trendCategoryUuid || undefined,
     subcategory_uuid: trendSubcategoryUuid || undefined,
     from_date: trendFromDate,
     to_date: trendToDate,
@@ -121,7 +121,7 @@ export function CategoryBreakdown() {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-2">Category *</label>
+              <label className="block text-sm font-medium text-slate-300 mb-2">Category (Optional)</label>
               <select
                 value={trendCategoryUuid}
                 onChange={(e) => {
@@ -130,7 +130,7 @@ export function CategoryBreakdown() {
                 }}
                 className="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-white focus:outline-none focus:border-violet-500 transition-colors"
               >
-                <option value="">Select category</option>
+                <option value="">All categories</option>
                 {categories.map((category) => (
                   <option key={category.uuid} value={category.uuid}>
                     {category.icon} {category.name}

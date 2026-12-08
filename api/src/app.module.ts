@@ -16,6 +16,7 @@ import { ExpenseSubcategoriesModule } from './modules/expenses/expense-subcatego
 import { ExpenseEntriesModule } from './modules/expenses/expense-entries/expense-entries.module';
 import { ExpenseTagsModule } from './modules/expenses/expense-tags/expense-tags.module';
 import { ExpenseEntryPresetsModule } from './modules/expenses/expense-entry-presets/expense-entry-presets.module';
+import { ExpensePredictionsModule } from './modules/expenses/expense-predictions/expense-predictions.module';
 import { BusinessSettingsModule } from './modules/expenses/business-settings/business-settings.module';
 import { ExercisesModule } from './modules/gym/exercises/exercises.module';
 import { MuscleGroupsModule } from './modules/gym/muscle-groups/muscle-groups.module';
@@ -62,6 +63,7 @@ import { QuizzesModule } from './modules/quizzes/quizzes.module';
     ExpenseEntriesModule,
     ExpenseTagsModule,
     ExpenseEntryPresetsModule,
+    ExpensePredictionsModule,
     BusinessSettingsModule,
     ExercisesModule,
     MuscleGroupsModule,

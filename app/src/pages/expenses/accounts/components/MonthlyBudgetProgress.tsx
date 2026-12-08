@@ -1,5 +1,6 @@
 import { useMonthlyBudgetProgress } from '../../../../features/expenses/expense-entries/hooks/use-expense-entries';
 import { useAuthStore } from '../../../../store/auth-store';
+import { formatCurrency } from '../../../../utils/format-currency.utils';
 import { getMonthlyBudgetProgressDisplay } from '../../utils/monthly-budget-progress.helper';
 
 export function MonthlyBudgetProgress() {
@@ -69,6 +70,38 @@ export function MonthlyBudgetProgress() {
             </span>
           </div>
         </>
+      )}
+
+      {(data?.trackedMonths ?? 0) > 0 && (
+        <div className="pt-3 border-t border-slate-800/50 space-y-1">
+          <p className="text-[11px] uppercase tracking-wide text-slate-500">
+            Monthly average · {data?.trackedMonths} {data?.trackedMonths === 1 ? 'month' : 'months'} tracked
+          </p>
+          <div className="flex items-center justify-between text-xs text-slate-400">
+            <span>
+              Income{' '}
+              <span className="text-slate-200 font-medium tabular-nums">
+                {showAccountBalances ? formatCurrency(data?.averageIncome ?? 0) : '••••'}
+              </span>
+            </span>
+            <span>
+              Expenses{' '}
+              <span className="text-slate-200 font-medium tabular-nums">
+                {showAccountBalances ? formatCurrency(data?.averageExpense ?? 0) : '••••'}
+              </span>
+            </span>
+            <span>
+              Left{' '}
+              <span
+                className={`font-medium tabular-nums ${
+                  (data?.averageRemaining ?? 0) < 0 ? 'text-red-400' : 'text-emerald-400'
+                }`}
+              >
+                {showAccountBalances ? formatCurrency(data?.averageRemaining ?? 0) : '••••'}
+              </span>
+            </span>
+          </div>
+        </div>
       )}
 
       {hasIncome && !showAccountBalances && (

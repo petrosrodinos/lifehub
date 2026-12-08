@@ -127,6 +127,10 @@ export interface MonthlyBudgetProgressData {
   firstIncomeDate: string | null;
   monthStart: string;
   monthEnd: string;
+  trackedMonths?: number;
+  averageIncome?: number;
+  averageExpense?: number;
+  averageRemaining?: number;
 }
 
 export interface MonthlyBudgetProgressQueryParams {
@@ -159,7 +163,7 @@ export interface CategoryAnalyticsQueryParams {
 
 export interface TransactionTrendQueryParams {
   type: ExpenseEntryType;
-  category_uuid: string;
+  category_uuid?: string;
   subcategory_uuid?: string;
   from_date?: string;
   to_date?: string;
